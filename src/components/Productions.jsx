@@ -8,11 +8,12 @@ const productions = [
     subtitle: "A Journey Through the Nine Sacred Gems",
     category: "A Classical Dance Production",
 
+    // All 11 NAVARATNAM images use WebP format
     images: Array.from(
-  { length: 11 },
-  (_, i) =>
-    `/images/Production/navratnam/navratnam-${i + 1}.${i === 10 ? "webp" : "jpg"}`
-),
+      { length: 11 },
+      (_, i) =>
+        `/images/Production/navratnam/navratnam-${i + 1}.webp`
+    ),
 
     concept:
       "Inspired by the symbolism, beauty and significance of the nine sacred gems, NAVARATNAM is a creative exploration that brings together the richness of Bharatanatyam through nine unique artistic expressions.",
@@ -98,7 +99,6 @@ function Productions() {
         {/* Production Cards */}
 
         <div className="productions-list">
-
           {productions.map((production, index) => (
             <article
               className={`production-card ${
@@ -110,7 +110,6 @@ function Productions() {
               {/* Featured Image */}
 
               <div className="production-gallery">
-
                 <img
                   src={production.images[0]}
                   alt={`${production.name} featured performance`}
@@ -129,13 +128,11 @@ function Productions() {
                     View Gallery →
                   </button>
                 </div>
-
               </div>
 
               {/* Production Information */}
 
               <div className="production-content">
-
                 <span className="production-category">
                   {production.category}
                 </span>
@@ -176,12 +173,9 @@ function Productions() {
                 <p className="production-significance">
                   {production.significance}
                 </p>
-
               </div>
-
             </article>
           ))}
-
         </div>
 
         {/* Closing Statement */}
