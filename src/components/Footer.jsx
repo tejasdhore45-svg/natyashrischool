@@ -4,11 +4,13 @@ function Footer() {
   return (
     <footer className="footer">
 
+      {/* ========================================
+          MAIN FOOTER
+      ======================================== */}
+
       <div className="footer-container">
 
-        {/* ========================================
-            NATYASHRI BRAND
-        ======================================== */}
+        {/* NATYASHRI BRAND */}
 
         <div className="footer-brand">
 
@@ -33,48 +35,42 @@ function Footer() {
         </div>
 
 
-        {/* ========================================
-            EXPLORE
-        ======================================== */}
+        {/* EXPLORE */}
 
         <nav className="footer-column" aria-label="Explore">
 
           <h3>Explore</h3>
 
-          <a href="#about">About</a>
-          <a href="#guru">Guru</a>
+          <a href="#about">About Us</a>
+          <a href="#guru">Our Guru</a>
           <a href="#courses">Courses</a>
+          <a href="#productions">Productions</a>
           <a href="#gallery">Gallery</a>
           <a href="#videos">Videos</a>
-          <a href="#events">Events</a>
+          <a href="#testimonials">Testimonials</a>
 
         </nav>
 
 
-        {/* ========================================
-            ADMISSIONS
-        ======================================== */}
+        {/* LEARNING & ADMISSIONS */}
 
-        <nav className="footer-column" aria-label="Admissions">
+        <nav className="footer-column" aria-label="Learning and Admissions">
 
-          <h3>Admissions</h3>
+          <h3>Learning & Admissions</h3>
 
-          <a href="#levels">Student Levels</a>
-          <a href="#classes">Classes</a>
-          <a href="#affiliations">Examination Boards</a>
+          <a href="#faq">Frequently Asked Questions</a>
           <a href="#admission">Admission Enquiry</a>
-          <a href="#contact">Contact</a>
+          <a href="#locations">Our Locations</a>
+          <a href="#contact">Contact Us</a>
 
         </nav>
 
 
-        {/* ========================================
-            CONTACT
-        ======================================== */}
+        {/* CONTACT */}
 
         <div className="footer-column footer-contact">
 
-          <h3>Connect</h3>
+          <h3>Connect With Us</h3>
 
           <a href="tel:+919172890424">
             +91 9172890424
@@ -125,6 +121,7 @@ function Footer() {
             href="https://www.instagram.com/natyashri_veena/"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="Visit NatyaShri on Instagram"
           >
             Instagram
           </a>
@@ -133,6 +130,7 @@ function Footer() {
             href="https://www.facebook.com/profile.php?id=100080369293172"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="Visit NatyaShri on Facebook"
           >
             Facebook
           </a>
@@ -141,6 +139,7 @@ function Footer() {
             href="https://www.youtube.com/@natyashrischoolofperformin8095"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="Visit NatyaShri on YouTube"
           >
             YouTube
           </a>
@@ -151,7 +150,7 @@ function Footer() {
 
 
       {/* ========================================
-          NATYASHRI COPYRIGHT & LEGAL
+          COPYRIGHT & LEGAL
       ======================================== */}
 
       <div className="footer-bottom">
@@ -181,15 +180,10 @@ function Footer() {
 
 
       {/* ========================================
-          BSD FOUNDATION - BRAND SIGNATURE
-
-          Secondary developer branding.
-          NatyaShri remains the primary brand.
+          BSD FOUNDATION CREDIT
       ======================================== */}
 
       <div className="bsd-credit">
-
-        {/* Decorative Signature */}
 
         <div
           className="bsd-credit-decoration"
@@ -202,8 +196,6 @@ function Footer() {
           <span className="bsd-credit-line"></span>
         </div>
 
-
-        {/* Developer Credit */}
 
         <div className="bsd-credit-content">
 

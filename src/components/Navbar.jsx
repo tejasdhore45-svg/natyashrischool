@@ -20,32 +20,27 @@ function Navbar() {
   return (
     <header className="navbar">
       <div className="navbar-container">
-
         <div className="navbar-shell">
 
-          {/* ========================================
-              LOGO
-          ======================================== */}
+          {/* LOGO */}
 
           <a
             href="#top"
             className="navbar-brand"
             onClick={handleLogoClick}
-            aria-label="NatyaShri School of Dance - Home"
+            aria-label="NatyaShri School of Performing Arts - Home"
           >
             <div className="logo-glow"></div>
 
             <img
               src="/images/natyashri-logo.png"
-              alt="NatyaShri School of Dance"
+              alt="NatyaShri School of Performing Arts"
               className="navbar-logo"
             />
           </a>
 
 
-          {/* ========================================
-              NAVIGATION
-          ======================================== */}
+          {/* NAVIGATION */}
 
           <nav
             id="main-navigation"
@@ -61,8 +56,20 @@ function Navbar() {
 
             <span className="nav-divider">✦</span>
 
+            <a href="#guru" onClick={closeMenu}>
+              Guru
+            </a>
+
+            <span className="nav-divider">✦</span>
+
             <a href="#courses" onClick={closeMenu}>
               Courses
+            </a>
+
+            <span className="nav-divider">✦</span>
+
+            <a href="#productions" onClick={closeMenu}>
+              Productions
             </a>
 
             <span className="nav-divider">✦</span>
@@ -83,15 +90,12 @@ function Navbar() {
               Contact
             </a>
 
-
-          
+           
 
           </nav>
 
 
-          {/* ========================================
-              DESKTOP CTA
-          ======================================== */}
+          {/* DESKTOP CTA */}
 
           <a
             href="#admission"
@@ -102,9 +106,7 @@ function Navbar() {
           </a>
 
 
-          {/* ========================================
-              MOBILE MENU
-          ======================================== */}
+          {/* MOBILE MENU BUTTON */}
 
           <button
             type="button"
@@ -126,14 +128,9 @@ function Navbar() {
           </button>
 
         </div>
-
       </div>
-
-      
     </header>
-
   );
 }
-
 
 export default Navbar;
