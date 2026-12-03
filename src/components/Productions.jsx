@@ -9,10 +9,10 @@ const productions = [
     category: "A Classical Dance Production",
 
     images: Array.from(
-      { length: 11 },
-      (_, i) =>
-        `/images/Production/navratnam/navratnam-${i + 1}.jpg`
-    ),
+  { length: 11 },
+  (_, i) =>
+    `/images/Production/navratnam/navratnam-${i + 1}.${i === 10 ? "webp" : "jpg"}`
+),
 
     concept:
       "Inspired by the symbolism, beauty and significance of the nine sacred gems, NAVARATNAM is a creative exploration that brings together the richness of Bharatanatyam through nine unique artistic expressions.",
