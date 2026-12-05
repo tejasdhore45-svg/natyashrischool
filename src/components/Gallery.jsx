@@ -200,7 +200,7 @@ function Gallery() {
     // EVENTS
     // ==========================================
 
-    ...Array.from({ length: 11 }, (_, i) => ({
+    ...Array.from({ length: 12 }, (_, i) => ({
       image: `/images/International_Level_Event-${i + 1}.jpg.jpeg`,
       category: "Events",
       title: "International Level Event"

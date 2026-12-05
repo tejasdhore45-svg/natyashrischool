@@ -12,14 +12,13 @@ function Locations() {
     },
     {
       number: "02",
-      title: "Kasar Society",
+      title: "Jule Branch",
       address: [
-        "Ajit Kasturkar Building, Kasar Society",
-        "Near Old IMS College",
+        "Basement of Devini Eye Care Centre",
+        "Jule",
         "Solapur, Maharashtra, India"
       ],
-      mapLink:
-        "https://www.google.com/maps/place/17%C2%B037'40.4%22N+75%C2%B054'37.4%22E/@17.6278941,75.9078103,17z/data=!3m1!4b1!4m4!3m3!8m2!3d17.6278941!4d75.9103852"
+      mapLink: "https://share.google/EqJToLNevHvAUY8yJ"
     }
   ];
 
