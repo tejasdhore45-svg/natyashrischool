@@ -43,21 +43,28 @@ function FAQ() {
   const [activeIndex, setActiveIndex] = useState(null);
 
   const toggleQuestion = (index) => {
-    setActiveIndex(activeIndex === index ? null : index);
+    setActiveIndex((currentIndex) =>
+      currentIndex === index ? null : index
+    );
   };
 
   return (
-    <section id="faq" className="faq-section">
+    <section
+      id="faq"
+      className="faq-section"
+      aria-labelledby="faq-title"
+    >
       <div className="faq-container">
 
         {/* Section Heading */}
 
         <div className="section-heading faq-heading">
+
           <span className="section-eyebrow">
             Frequently Asked Questions
           </span>
 
-          <h2>
+          <h2 id="faq-title">
             Everything You <span>Need to Know</span>
           </h2>
 
@@ -65,59 +72,85 @@ function FAQ() {
             Find answers to common questions about learning
             Bharatanatyam and joining NatyaShri.
           </p>
+
         </div>
 
         {/* FAQ Accordion */}
 
         <div className="faq-list">
-          {questions.map((item, index) => (
-            <div
-              className={`faq-item ${
-                activeIndex === index ? "faq-item-active" : ""
-              }`}
-              key={index}
-            >
-              <button
-                type="button"
-                className="faq-question"
-                onClick={() => toggleQuestion(index)}
-                aria-expanded={activeIndex === index}
-                aria-controls={`faq-answer-${index}`}
+
+          {questions.map((item, index) => {
+
+            const isActive = activeIndex === index;
+
+            const questionId = `faq-question-${index}`;
+            const answerId = `faq-answer-${index}`;
+
+            return (
+              <article
+                className={`faq-item ${
+                  isActive ? "faq-item-active" : ""
+                }`}
+                key={item.question}
               >
-                <span className="faq-number">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
 
-                <span className="faq-question-text">
-                  {item.question}
-                </span>
+                <button
+                  type="button"
+                  id={questionId}
+                  className="faq-question"
+                  onClick={() => toggleQuestion(index)}
+                  aria-expanded={isActive}
+                  aria-controls={answerId}
+                >
 
-                <span className="faq-icon">
-                  {activeIndex === index ? "−" : "+"}
-                </span>
-              </button>
+                  <span
+                    className="faq-number"
+                    aria-hidden="true"
+                  >
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
 
-              <div
-                id={`faq-answer-${index}`}
-                className="faq-answer"
-                hidden={activeIndex !== index}
-              >
-                <p>{item.answer}</p>
-              </div>
-            </div>
-          ))}
+                  <span className="faq-question-text">
+                    {item.question}
+                  </span>
+
+                  <span
+                    className="faq-icon"
+                    aria-hidden="true"
+                  >
+                    {isActive ? "−" : "+"}
+                  </span>
+
+                </button>
+
+                <div
+                  id={answerId}
+                  className="faq-answer"
+                  role="region"
+                  aria-labelledby={questionId}
+                  hidden={!isActive}
+                >
+                  <p>{item.answer}</p>
+                </div>
+
+              </article>
+            );
+          })}
+
         </div>
 
         {/* Closing Message */}
 
         <div className="faq-footer">
+
           <p>
             Still have questions? We'd love to hear from you.
           </p>
 
           <a href="#contact">
-            Contact Us →
+            Contact Us <span aria-hidden="true">→</span>
           </a>
+
         </div>
 
       </div>

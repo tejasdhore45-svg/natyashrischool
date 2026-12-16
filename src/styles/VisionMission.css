@@ -1,6 +1,6 @@
 /* =====================================================
    VISION, MISSION & PHILOSOPHY
-   NATYASHRI PREMIUM SECTION
+   NATYASHRI — PREMIUM DESIGN
 ===================================================== */
 
 .vision-mission {
@@ -36,6 +36,7 @@
   margin: 20px auto 0;
 
   color: #75635a;
+
   font-size: 0.95rem;
   line-height: 1.9;
 }
@@ -47,7 +48,6 @@
 
 .vision-label {
   display: inline-block;
-
   margin-bottom: 22px;
 
   color: var(--color-gold);
@@ -77,6 +77,11 @@
   background: var(--color-beige);
 
   border: 1px solid rgba(74, 23, 29, 0.12);
+
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.65, 0.3, 1),
+    box-shadow 0.45s ease,
+    border-color 0.45s ease;
 }
 
 
@@ -114,7 +119,9 @@
 }
 
 
-/* Decorative side */
+/* =====================================================
+   VISION DECORATIVE SIDE
+===================================================== */
 
 .vision-card-decoration {
   position: relative;
@@ -153,6 +160,10 @@
   border: 1px solid rgba(223, 199, 140, 0.18);
 
   border-radius: 50%;
+
+  transition:
+    transform 0.8s cubic-bezier(0.2, 0.65, 0.3, 1),
+    border-color 0.5s ease;
 }
 
 
@@ -177,6 +188,8 @@
   font-size: clamp(2.5rem, 5vw, 4.2rem);
 
   letter-spacing: 0.08em;
+
+  transition: transform 0.5s ease;
 }
 
 
@@ -187,6 +200,10 @@
   margin: 20px 0;
 
   background: var(--color-gold);
+
+  transition:
+    width 0.5s ease,
+    opacity 0.5s ease;
 }
 
 
@@ -198,6 +215,39 @@
 
   letter-spacing: 0.2em;
   text-transform: uppercase;
+}
+
+
+/* Vision Hover */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .vision-card:hover {
+    transform: translateY(-5px);
+
+    border-color: rgba(198, 161, 91, 0.45);
+
+    box-shadow:
+      0 18px 45px rgba(43, 13, 17, 0.09);
+  }
+
+  .vision-card:hover .vision-card-decoration::before {
+    transform: scale(1.08);
+    border-color: rgba(223, 199, 140, 0.28);
+  }
+
+  .vision-card:hover .vision-card-decoration::after {
+    transform: scale(0.94);
+  }
+
+  .vision-card:hover .vision-decoration-symbol {
+    transform: translateY(-3px);
+  }
+
+  .vision-card:hover .vision-decoration-line {
+    width: 75px;
+  }
+
 }
 
 
@@ -249,12 +299,14 @@
 }
 
 
-/* Mission Grid */
+/* =====================================================
+   MISSION GRID
+===================================================== */
 
 .mission-grid {
   display: grid;
 
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 
   gap: 18px;
 }
@@ -263,18 +315,41 @@
 .mission-card {
   position: relative;
 
+  min-width: 0;
   min-height: 215px;
 
   padding: 30px 28px;
+
+  overflow: hidden;
 
   background: rgba(255, 255, 255, 0.45);
 
   border: 1px solid rgba(74, 23, 29, 0.11);
 
   transition:
-    transform 0.35s ease,
-    border-color 0.35s ease,
-    box-shadow 0.35s ease;
+    transform 0.4s cubic-bezier(0.2, 0.65, 0.3, 1),
+    border-color 0.4s ease,
+    box-shadow 0.4s ease,
+    background 0.4s ease;
+}
+
+
+/* Animated Gold Accent */
+
+.mission-card::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 0;
+  height: 2px;
+
+  background: var(--color-gold);
+
+  transition: width 0.45s ease;
 }
 
 
@@ -288,6 +363,10 @@
   font-family: var(--font-heading);
 
   font-size: 1.35rem;
+
+  transition:
+    transform 0.4s ease,
+    color 0.4s ease;
 }
 
 
@@ -300,6 +379,8 @@
 
   font-size: 1.25rem;
   font-weight: 600;
+
+  transition: color 0.35s ease;
 }
 
 
@@ -311,17 +392,33 @@
 }
 
 
-/* Hover */
+/* Premium Mission Hover */
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
 
   .mission-card:hover {
     transform: translateY(-6px);
 
-    border-color: rgba(198, 161, 91, 0.55);
+    background: rgba(255, 255, 255, 0.8);
+
+    border-color: rgba(198, 161, 91, 0.48);
 
     box-shadow:
-      0 15px 35px rgba(43, 13, 17, 0.07);
+      0 14px 32px rgba(43, 13, 17, 0.065);
+  }
+
+  .mission-card:hover::before {
+    width: 100%;
+  }
+
+  .mission-card:hover .mission-number {
+    transform: translateY(-2px);
+
+    color: var(--color-maroon);
+  }
+
+  .mission-card:hover h4 {
+    color: var(--color-gold);
   }
 
 }
@@ -351,8 +448,15 @@
   border: 1px solid rgba(198, 161, 91, 0.3);
 
   color: var(--color-ivory);
+
+  transition:
+    border-color 0.5s ease,
+    box-shadow 0.5s ease,
+    transform 0.5s ease;
 }
 
+
+/* Decorative Circles */
 
 .philosophy-card::before,
 .philosophy-card::after {
@@ -368,6 +472,10 @@
   border-radius: 50%;
 
   pointer-events: none;
+
+  transition:
+    transform 0.8s ease,
+    border-color 0.5s ease;
 }
 
 
@@ -407,6 +515,10 @@
   color: var(--color-gold);
 
   font-size: 1.5rem;
+
+  transition:
+    transform 0.5s ease,
+    color 0.5s ease;
 }
 
 
@@ -451,6 +563,8 @@
   margin: 30px auto;
 
   background: var(--color-gold);
+
+  transition: width 0.5s ease;
 }
 
 
@@ -469,6 +583,44 @@
 }
 
 
+/* Philosophy Hover */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .philosophy-card:hover {
+    transform: translateY(-4px);
+
+    border-color: rgba(198, 161, 91, 0.6);
+
+    box-shadow:
+      0 18px 45px rgba(43, 13, 17, 0.15);
+  }
+
+  .philosophy-card:hover::before {
+    transform: translate(10px, 8px);
+
+    border-color: rgba(198, 161, 91, 0.22);
+  }
+
+  .philosophy-card:hover::after {
+    transform: translate(-10px, -8px);
+
+    border-color: rgba(198, 161, 91, 0.22);
+  }
+
+  .philosophy-card:hover .philosophy-ornament {
+    transform: rotate(45deg);
+
+    color: var(--color-gold-light);
+  }
+
+  .philosophy-card:hover .philosophy-divider {
+    width: 90px;
+  }
+
+}
+
+
 /* =====================================================
    TABLET RESPONSIVENESS
 ===================================================== */
@@ -480,11 +632,12 @@
   }
 
   .mission-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .mission-heading {
     align-items: flex-start;
+
     flex-direction: column;
 
     gap: 18px;
@@ -564,12 +717,14 @@
 
   .mission-grid {
     grid-template-columns: 1fr;
+
     gap: 14px;
   }
 
 
   .mission-card {
     min-height: auto;
+
     padding: 27px 25px;
   }
 
@@ -593,7 +748,19 @@
 
   .philosophy-description {
     font-size: 0.84rem;
+
     line-height: 1.85;
+  }
+
+
+  /* Mobile Touch Feedback */
+
+  .vision-card:active,
+  .mission-card:active,
+  .philosophy-card:active {
+    transform: scale(0.99);
+
+    transition-duration: 0.15s;
   }
 
 }
@@ -629,17 +796,44 @@
 
 
 /* =====================================================
-   REDUCED MOTION
+   REDUCED MOTION ACCESSIBILITY
 ===================================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
-  .mission-card {
-    transition: none;
+  .vision-card,
+  .vision-card-decoration::before,
+  .vision-card-decoration::after,
+  .vision-decoration-symbol,
+  .vision-decoration-line,
+  .mission-card,
+  .mission-card::before,
+  .mission-number,
+  .mission-card h4,
+  .philosophy-card,
+  .philosophy-card::before,
+  .philosophy-card::after,
+  .philosophy-ornament,
+  .philosophy-divider {
+
+    transition: none !important;
+
   }
 
-  .mission-card:hover {
+  .vision-card:hover,
+  .mission-card:hover,
+  .philosophy-card:hover {
+
     transform: none;
+
+  }
+
+  .vision-card:active,
+  .mission-card:active,
+  .philosophy-card:active {
+
+    transform: none;
+
   }
 
 }

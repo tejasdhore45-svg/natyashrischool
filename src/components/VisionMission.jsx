@@ -47,7 +47,11 @@ const missionPoints = [
 
 function VisionMission() {
   return (
-    <section id="about" className="vision-mission">
+    <section
+      id="about"
+      className="vision-mission"
+      aria-labelledby="vision-section-title"
+    >
 
       <div className="vision-mission-container">
 
@@ -59,7 +63,7 @@ function VisionMission() {
             Our Identity & Values
           </span>
 
-          <h2>
+          <h2 id="vision-section-title">
             The Spirit Behind <span>NatyaShri</span>
           </h2>
 
@@ -74,7 +78,7 @@ function VisionMission() {
 
         {/* VISION */}
 
-        <div className="vision-card">
+        <article className="vision-card">
 
           <div className="vision-card-content">
 
@@ -103,7 +107,10 @@ function VisionMission() {
 
           </div>
 
-          <div className="vision-card-decoration">
+          <div
+            className="vision-card-decoration"
+            aria-hidden="true"
+          >
 
             <span className="vision-decoration-symbol">
               नृत्यम्
@@ -117,7 +124,7 @@ function VisionMission() {
 
           </div>
 
-        </div>
+        </article>
 
 
         {/* MISSION */}
@@ -127,6 +134,7 @@ function VisionMission() {
           <div className="mission-heading">
 
             <div>
+
               <span className="vision-label">
                 02 — Our Mission
               </span>
@@ -134,6 +142,7 @@ function VisionMission() {
               <h3>
                 Our Commitment to <span>Excellence</span>
               </h3>
+
             </div>
 
             <p>
@@ -173,13 +182,16 @@ function VisionMission() {
 
         {/* PHILOSOPHY */}
 
-        <div className="philosophy-card">
+        <article className="philosophy-card">
 
           <span className="philosophy-label">
             03 — Our Philosophy
           </span>
 
-          <div className="philosophy-ornament">
+          <div
+            className="philosophy-ornament"
+            aria-hidden="true"
+          >
             ✦
           </div>
 
@@ -191,7 +203,10 @@ function VisionMission() {
             "The entire universe is sustained by the essence of dance."
           </p>
 
-          <span className="philosophy-divider"></span>
+          <span
+            className="philosophy-divider"
+            aria-hidden="true"
+          ></span>
 
           <p className="philosophy-description">
             We believe dance is more than movement. It is a
@@ -201,7 +216,7 @@ function VisionMission() {
             and timeless wisdom of Indian classical dance.
           </p>
 
-        </div>
+        </article>
 
       </div>
 

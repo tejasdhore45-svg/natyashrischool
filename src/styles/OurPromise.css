@@ -1,14 +1,41 @@
 /* =====================================================
-   OUR PROMISE
+   OUR PROMISE SECTION
 ===================================================== */
 
 .our-promise-section {
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
   padding: clamp(85px, 10vw, 125px) 24px;
   background: var(--color-maroon-dark);
-  color: var(--color-white);
-  overflow: hidden;
+  color: var(--color-ivory);
 }
+
+/* Decorative Background */
+
+.our-promise-section::before,
+.our-promise-section::after {
+  position: absolute;
+  z-index: -1;
+  width: 280px;
+  height: 280px;
+  border: 1px solid rgba(198, 161, 91, 0.1);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.our-promise-section::before {
+  top: -150px;
+  left: -130px;
+}
+
+.our-promise-section::after {
+  right: -140px;
+  bottom: -160px;
+}
+
+/* Container */
 
 .our-promise-container {
   width: min(100%, 1050px);
@@ -24,7 +51,7 @@
 
 .our-promise-section h2 {
   margin-top: 20px;
-  color: var(--color-white);
+  color: var(--color-ivory);
   font-family: var(--font-heading);
   font-size: clamp(2rem, 4vw, 3.3rem);
   font-weight: 500;
@@ -45,12 +72,14 @@
   width: 110px;
   margin: 30px auto;
   color: var(--color-gold);
+  font-size: 1rem;
 }
 
 .promise-divider span {
   flex: 1;
   height: 1px;
   background: var(--color-gold);
+  transition: flex 0.35s ease;
 }
 
 /* Main Message */
@@ -68,7 +97,7 @@
 .promise-description {
   max-width: 700px;
   margin: 22px auto 0;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.76);
   font-size: 0.9rem;
   line-height: 2;
 }
@@ -77,23 +106,51 @@
 
 .promise-values {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 25px;
   margin-top: 65px;
 }
 
 .promise-value {
-  padding: 30px 22px;
+  position: relative;
+  overflow: hidden;
+  padding: 32px 22px;
   border: 1px solid rgba(198, 161, 91, 0.3);
-  transition: border-color 0.3s ease,
-              transform 0.3s ease;
+  background: rgba(255, 255, 255, 0.025);
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    background 0.35s ease,
+    box-shadow 0.35s ease;
 }
 
-.promise-value > span {
+/* Gold Top Accent */
+
+.promise-value::before {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--color-gold);
+  content: "";
+  transform: translateX(-50%);
+  transition: width 0.35s ease;
+}
+
+/* Number */
+
+.promise-number {
+  display: inline-block;
   color: var(--color-gold);
   font-family: var(--font-heading);
   font-size: 1.5rem;
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
 }
+
+/* Card Heading */
 
 .promise-value h3 {
   margin: 15px 0 10px;
@@ -101,18 +158,43 @@
   font-family: var(--font-heading);
   font-size: 1.25rem;
   font-weight: 500;
+  line-height: 1.4;
+  transition: color 0.3s ease;
 }
 
+/* Card Description */
+
 .promise-value p {
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.72);
   font-size: 0.82rem;
   line-height: 1.8;
 }
 
-@media (hover: hover) {
+/* Desktop Hover */
+
+@media (hover: hover) and (pointer: fine) {
   .promise-value:hover {
-    transform: translateY(-5px);
+    transform: translateY(-6px);
     border-color: var(--color-gold);
+    background: rgba(255, 255, 255, 0.045);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.16);
+  }
+
+  .promise-value:hover::before {
+    width: 65%;
+  }
+
+  .promise-value:hover .promise-number {
+    color: var(--color-gold-light);
+    transform: translateY(-3px);
+  }
+
+  .promise-value:hover h3 {
+    color: var(--color-ivory);
+  }
+
+  .our-promise-container:has(.promise-value:hover) .promise-divider span {
+    flex: 1.3;
   }
 }
 
@@ -128,27 +210,78 @@
   font-family: var(--font-heading);
   font-size: clamp(1.4rem, 3vw, 2rem);
   font-style: italic;
+  line-height: 1.5;
 }
+
+/* CTA Button */
 
 .promise-closing a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 18px;
-  padding: 14px 25px;
-  color: var(--color-maroon-dark);
+  padding: 14px 26px;
+  border: 1px solid var(--color-gold-light);
   background: var(--color-gold-light);
+  color: var(--color-maroon-dark);
   font-size: 0.85rem;
   font-weight: 700;
   text-decoration: none;
-  transition: background 0.3s ease;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .promise-closing a span {
-  font-size: 1.1rem;
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
 }
 
-.promise-closing a:hover {
-  background: var(--color-white);
+/* CTA Hover */
+
+@media (hover: hover) and (pointer: fine) {
+  .promise-closing a:hover {
+    border-color: var(--color-ivory);
+    background: var(--color-ivory);
+    color: var(--color-maroon-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+  }
+
+  .promise-closing a:hover span {
+    transform: translateX(5px);
+  }
+}
+
+/* Keyboard Accessibility */
+
+.promise-closing a:focus-visible {
+  outline: 2px solid var(--color-gold-light);
+  outline-offset: 5px;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .our-promise-section {
+    padding: 90px 24px;
+  }
+
+  .promise-values {
+    gap: 18px;
+    margin-top: 55px;
+  }
+
+  .promise-value {
+    padding: 28px 18px;
+  }
+
+  .promise-value h3 {
+    font-size: 1.15rem;
+  }
 }
 
 /* Mobile */
@@ -158,41 +291,92 @@
     padding: 75px 20px;
   }
 
+  .our-promise-section h2 {
+    margin-top: 16px;
+  }
+
+  .promise-divider {
+    margin: 24px auto;
+  }
+
+  .promise-main-text {
+    font-size: 1.2rem;
+    line-height: 1.7;
+  }
+
   .promise-description {
+    margin-top: 18px;
     font-size: 0.84rem;
+    line-height: 1.9;
   }
 
   .promise-values {
     grid-template-columns: 1fr;
     gap: 15px;
-    margin-top: 40px;
+    max-width: 480px;
+    margin: 40px auto 0;
   }
 
   .promise-value {
-    padding: 25px 20px;
+    padding: 26px 20px;
   }
 
   .promise-closing {
     margin-top: 45px;
   }
+
+  .promise-closing > p {
+    margin-bottom: 22px;
+  }
+
+  .promise-closing a {
+    padding: 13px 22px;
+  }
+
+  .promise-value:active {
+    border-color: var(--color-gold);
+  }
+
+  .promise-closing a:active {
+    transform: scale(0.97);
+  }
 }
+
+/* Small Mobile */
 
 @media (max-width: 380px) {
   .our-promise-section {
-    padding-left: 16px;
-    padding-right: 16px;
+    padding: 65px 16px;
   }
 
   .promise-value h3 {
-    font-size: 1.15rem;
+    font-size: 1.12rem;
+  }
+
+  .promise-main-text {
+    font-size: 1.1rem;
+  }
+
+  .promise-closing > p {
+    font-size: 1.3rem;
   }
 }
 
-/* Accessibility */
+/* Reduced Motion Accessibility */
 
 @media (prefers-reduced-motion: reduce) {
   .promise-value,
-  .promise-closing a {
+  .promise-value::before,
+  .promise-number,
+  .promise-value h3,
+  .promise-divider span,
+  .promise-closing a,
+  .promise-closing a span {
     transition: none;
+  }
+
+  .promise-value:hover,
+  .promise-closing a:hover {
+    transform: none;
   }
 }

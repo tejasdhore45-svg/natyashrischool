@@ -2,18 +2,21 @@ import "../styles/OurPromise.css";
 
 function OurPromise() {
   return (
-    <section className="our-promise-section">
+    <section
+      className="our-promise-section"
+      aria-labelledby="our-promise-title"
+    >
       <div className="our-promise-container">
 
         <span className="section-eyebrow">
           Our Commitment to Every Artist
         </span>
 
-        <h2>
+        <h2 id="our-promise-title">
           More Than Dance. <span>A Lifelong Journey.</span>
         </h2>
 
-        <div className="promise-divider">
+        <div className="promise-divider" aria-hidden="true">
           <span></span>
           ✦
           <span></span>
@@ -34,31 +37,38 @@ function OurPromise() {
 
         <div className="promise-values">
 
-          <div className="promise-value">
-            <span>01</span>
+          <article className="promise-value">
+            <span className="promise-number" aria-hidden="true">01</span>
             <h3>Nurture Artists</h3>
-            <p>Encouraging creativity and individual expression.</p>
-          </div>
+            <p>
+              Encouraging creativity and individual expression.
+            </p>
+          </article>
 
-          <div className="promise-value">
-            <span>02</span>
+          <article className="promise-value">
+            <span className="promise-number" aria-hidden="true">02</span>
             <h3>Preserve Tradition</h3>
-            <p>Keeping the timeless heritage of Bharatanatyam alive.</p>
-          </div>
+            <p>
+              Keeping the timeless heritage of Bharatanatyam alive.
+            </p>
+          </article>
 
-          <div className="promise-value">
-            <span>03</span>
+          <article className="promise-value">
+            <span className="promise-number" aria-hidden="true">03</span>
             <h3>Create Opportunities</h3>
-            <p>Opening doors to performances and artistic growth.</p>
-          </div>
+            <p>
+              Opening doors to performances and artistic growth.
+            </p>
+          </article>
 
         </div>
 
         <div className="promise-closing">
           <p>Come, learn, perform and grow with NatyaShri!</p>
 
-          <a href="#admission">
-            Begin Your Journey <span>→</span>
+          <a href="#admission" aria-label="Begin your journey with NatyaShri">
+            Begin Your Journey
+            <span aria-hidden="true">→</span>
           </a>
         </div>
 

@@ -1,38 +1,36 @@
 function Guru() {
+  const awards = [
+    "Natya Mayuri",
+    "Kala Kaveri",
+    "Best Choreographer Award",
+    "Rajamata Jijau Puraskar",
+  ];
+
   return (
     <section className="guru" id="guru">
-
       <div className="guru-container">
 
         {/* Section Heading */}
         <div className="section-heading guru-heading">
-
           <p className="section-eyebrow">
             The Guiding Presence
           </p>
 
-          <h2>
-            Meet the Guru
-          </h2>
+          <h2>Meet the Guru</h2>
 
           <div className="section-line"></div>
-
         </div>
-
 
         {/* Guru Content */}
         <div className="guru-grid">
 
           {/* Guru Image */}
           <div className="guru-image">
-
             <img
               src="/images/guru_image.png"
               alt="Guru Veenashri Vijaykumar Alange"
             />
-
           </div>
-
 
           {/* Guru Information */}
           <div className="guru-content">
@@ -60,13 +58,9 @@ function Guru() {
               and stage performance.
             </p>
 
-
             {/* Qualifications */}
             <div className="guru-details">
-
-              <h4>
-                Qualifications
-              </h4>
+              <h4>Qualifications</h4>
 
               <ul>
                 <li>M.A. in Bharatanatyam</li>
@@ -75,16 +69,11 @@ function Guru() {
                 <li>Diploma in Nattuvangam</li>
                 <li>Engineering Graduate</li>
               </ul>
-
             </div>
-
 
             {/* Experience */}
             <div className="guru-details">
-
-              <h4>
-                Experience & Achievements
-              </h4>
+              <h4>Experience & Achievements</h4>
 
               <ul>
                 <li>
@@ -92,9 +81,7 @@ function Guru() {
                   of Performing Arts
                 </li>
 
-                <li>
-                  Nrutya Vibhushan Awardee
-                </li>
+                <li>Nrutya Vibhushan Awardee</li>
 
                 <li>
                   Conducted numerous workshops and
@@ -112,24 +99,47 @@ function Guru() {
                   stage performances
                 </li>
               </ul>
-
             </div>
 
+            {/* Awards & Recognition */}
+            <div className="guru-awards">
+              <div className="guru-awards-heading">
+                <span className="guru-awards-ornament" aria-hidden="true">
+                  ✦
+                </span>
+
+                <h4>Awards & Recognition</h4>
+
+                <span className="guru-awards-ornament" aria-hidden="true">
+                  ✦
+                </span>
+              </div>
+
+              <div className="guru-awards-grid">
+                {awards.map((award, index) => (
+                  <div className="guru-award-card" key={award}>
+                    <span className="guru-award-number" aria-hidden="true">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+
+                    <span className="guru-award-icon" aria-hidden="true">
+                      ✧
+                    </span>
+
+                    <h5>{award}</h5>
+                  </div>
+                ))}
+              </div>
+            </div>
 
             {/* CTA */}
-            <a
-              href="#admission"
-              className="guru-button"
-            >
+            <a href="#admission" className="guru-button">
               Learn Under Guru
             </a>
 
           </div>
-
         </div>
-
       </div>
-
     </section>
   );
 }

@@ -1,5 +1,6 @@
 /* =====================================================
    WHY CHOOSE NATYASHRI
+   FINAL PREMIUM DESIGN
 ===================================================== */
 
 .why-choose {
@@ -17,6 +18,7 @@
 
 .why-choose-container {
   width: min(100%, var(--container-width));
+
   margin: 0 auto;
 }
 
@@ -43,6 +45,7 @@
   color: #75635a;
 
   font-size: 0.94rem;
+
   line-height: 1.9;
 }
 
@@ -57,6 +60,8 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
 
   gap: 22px;
+
+  align-items: stretch;
 }
 
 
@@ -67,18 +72,45 @@
 .why-category-card {
   position: relative;
 
+  min-width: 0;
+
   padding: clamp(25px, 3vw, 38px);
+
+  overflow: hidden;
 
   background: var(--color-ivory);
 
   border: 1px solid rgba(74, 23, 29, 0.12);
 
   transition:
-    transform 0.35s ease,
-    border-color 0.35s ease,
-    box-shadow 0.35s ease;
+    transform 0.45s cubic-bezier(0.2, 0.65, 0.3, 1),
+    border-color 0.45s ease,
+    box-shadow 0.45s ease;
 }
 
+
+/* PREMIUM GOLD ACCENT */
+
+.why-category-card::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 0;
+  height: 2px;
+
+  background: var(--color-gold);
+
+  transition: width 0.45s ease;
+}
+
+
+/* =====================================================
+   CATEGORY HEADER
+===================================================== */
 
 .why-category-header {
   display: flex;
@@ -94,6 +126,8 @@
   border-bottom: 1px solid rgba(198, 161, 91, 0.35);
 }
 
+
+/* CATEGORY NUMBER */
 
 .why-category-number {
   display: flex;
@@ -115,6 +149,19 @@
   border: 1px solid rgba(198, 161, 91, 0.55);
 
   border-radius: 50%;
+
+  transition:
+    color 0.4s ease,
+    background 0.4s ease,
+    border-color 0.4s ease,
+    transform 0.4s ease;
+}
+
+
+/* CATEGORY TITLE */
+
+.why-category-heading-content {
+  min-width: 0;
 }
 
 
@@ -128,6 +175,10 @@
   font-size: clamp(1.3rem, 2vw, 1.65rem);
 
   font-weight: 600;
+
+  line-height: 1.35;
+
+  transition: color 0.35s ease;
 }
 
 
@@ -150,6 +201,11 @@
   flex-direction: column;
 
   gap: 0;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
 }
 
 
@@ -167,10 +223,13 @@
 
 
 .why-benefit-item:last-child {
-  border-bottom: none;
   padding-bottom: 5px;
+
+  border-bottom: none;
 }
 
+
+/* BENEFIT SYMBOL */
 
 .why-benefit-symbol {
   flex-shrink: 0;
@@ -180,6 +239,19 @@
   color: var(--color-gold);
 
   font-size: 0.95rem;
+
+  line-height: 1.4;
+
+  transition:
+    transform 0.4s ease,
+    color 0.4s ease;
+}
+
+
+/* BENEFIT CONTENT */
+
+.why-benefit-content {
+  min-width: 0;
 }
 
 
@@ -208,18 +280,62 @@
 
 
 /* =====================================================
-   HOVER EFFECT
+   PREMIUM CATEGORY HOVER EFFECT
 ===================================================== */
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
 
   .why-category-card:hover {
-    transform: translateY(-5px);
+
+    transform: translateY(-6px);
 
     border-color: rgba(198, 161, 91, 0.55);
 
     box-shadow:
-      0 15px 35px rgba(43, 13, 17, 0.07);
+      0 18px 40px rgba(43, 13, 17, 0.075);
+
+  }
+
+
+  /* GOLD ACCENT ANIMATION */
+
+  .why-category-card:hover::before {
+
+    width: 100%;
+
+  }
+
+
+  /* NUMBER CIRCLE */
+
+  .why-category-card:hover .why-category-number {
+
+    color: var(--color-ivory);
+
+    background: var(--color-maroon);
+
+    border-color: var(--color-maroon);
+
+    transform: scale(1.04);
+
+  }
+
+
+  /* CATEGORY TITLE */
+
+  .why-category-card:hover .why-category-header h3 {
+
+    color: var(--color-gold);
+
+  }
+
+
+  /* DECORATIVE SYMBOL */
+
+  .why-category-card:hover .why-benefit-symbol {
+
+    transform: translateX(3px);
+
   }
 
 }
@@ -244,9 +360,15 @@
 
 
 .why-choose-bottom span {
+  flex-shrink: 0;
+
   color: var(--color-gold);
 
   font-size: 1.1rem;
+
+  transition:
+    transform 0.4s ease,
+    color 0.4s ease;
 }
 
 
@@ -263,6 +385,26 @@
 }
 
 
+/* BOTTOM MESSAGE HOVER */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .why-choose-bottom:hover span:first-child {
+
+    transform: translateX(-4px);
+
+  }
+
+
+  .why-choose-bottom:hover span:last-child {
+
+    transform: translateX(4px);
+
+  }
+
+}
+
+
 /* =====================================================
    TABLET RESPONSIVENESS
 ===================================================== */
@@ -270,11 +412,33 @@
 @media (max-width: 900px) {
 
   .why-choose-grid {
-    gap: 16px;
+
+    gap: 18px;
+
   }
 
+
   .why-category-card {
+
     padding: 25px 22px;
+
+  }
+
+
+  .why-category-header {
+
+    gap: 15px;
+
+  }
+
+
+  .why-category-number {
+
+    width: 50px;
+    height: 50px;
+
+    font-size: 1.2rem;
+
   }
 
 }
@@ -287,71 +451,128 @@
 @media (max-width: 600px) {
 
   .why-choose {
+
     padding: 75px 18px;
+
   }
 
 
+  /* SECTION HEADING */
+
   .why-choose-heading {
+
     margin-bottom: 40px;
+
   }
 
 
   .why-choose-heading > p {
+
     font-size: 0.86rem;
+
   }
 
 
+  /* CATEGORY GRID */
+
   .why-choose-grid {
+
     grid-template-columns: 1fr;
 
     gap: 18px;
+
   }
 
+
+  /* CATEGORY CARD */
 
   .why-category-card {
+
     padding: 27px 23px;
+
   }
 
 
+  /* CATEGORY HEADER */
+
   .why-category-header {
+
     gap: 15px;
 
     padding-bottom: 20px;
+
   }
 
 
   .why-category-number {
+
     width: 48px;
     height: 48px;
 
     font-size: 1.15rem;
+
   }
 
 
   .why-category-header h3 {
+
     font-size: 1.35rem;
+
   }
 
 
+  .why-category-header p {
+
+    font-size: 0.76rem;
+
+  }
+
+
+  /* BENEFIT ITEMS */
+
   .why-benefit-item {
+
     padding: 19px 0;
+
   }
 
 
   .why-benefit-item h4 {
+
     font-size: 1rem;
+
   }
 
 
   .why-benefit-item p {
+
     font-size: 0.81rem;
+
   }
 
 
+  /* BOTTOM MESSAGE */
+
   .why-choose-bottom {
+
     gap: 12px;
 
     margin-top: 40px;
+
+  }
+
+
+  .why-choose-bottom p {
+
+    font-size: 1rem;
+
+  }
+
+
+  .why-choose-bottom span {
+
+    font-size: 0.9rem;
+
   }
 
 }
@@ -364,40 +585,103 @@
 @media (max-width: 380px) {
 
   .why-choose {
+
     padding-left: 15px;
     padding-right: 15px;
+
   }
 
 
   .why-category-card {
+
     padding: 23px 18px;
+
+  }
+
+
+  .why-category-header {
+
+    gap: 12px;
+
+  }
+
+
+  .why-category-number {
+
+    width: 44px;
+    height: 44px;
+
+    font-size: 1.05rem;
+
   }
 
 
   .why-category-header h3 {
+
     font-size: 1.2rem;
+
   }
 
 
   .why-benefit-item {
+
     gap: 11px;
+
+  }
+
+
+  .why-choose-bottom {
+
+    gap: 8px;
+
+  }
+
+
+  .why-choose-bottom p {
+
+    font-size: 0.91rem;
+
   }
 
 }
 
 
 /* =====================================================
-   REDUCED MOTION
+   REDUCED MOTION ACCESSIBILITY
 ===================================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
-  .why-category-card {
-    transition: none;
+  .why-category-card,
+  .why-category-card::before,
+  .why-category-number,
+  .why-category-header h3,
+  .why-benefit-symbol,
+  .why-choose-bottom span {
+
+    transition: none !important;
+
   }
 
+
   .why-category-card:hover {
+
     transform: none;
+
+  }
+
+
+  .why-category-card:hover .why-category-number {
+
+    transform: none;
+
+  }
+
+
+  .why-category-card:hover .why-benefit-symbol {
+
+    transform: none;
+
   }
 
 }

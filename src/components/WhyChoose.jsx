@@ -96,7 +96,11 @@ const benefits = [
 
 function WhyChoose() {
   return (
-    <section id="why-choose" className="why-choose">
+    <section
+      id="why-choose"
+      className="why-choose"
+      aria-labelledby="why-choose-title"
+    >
 
       <div className="why-choose-container">
 
@@ -108,7 +112,7 @@ function WhyChoose() {
             The NatyaShri Experience
           </span>
 
-          <h2>
+          <h2 id="why-choose-title">
             Why Choose <span>NatyaShri?</span>
           </h2>
 
@@ -133,35 +137,47 @@ function WhyChoose() {
               key={category.number}
             >
 
+              {/* CATEGORY HEADER */}
+
               <div className="why-category-header">
 
-                <span className="why-category-number">
+                <span
+                  className="why-category-number"
+                  aria-hidden="true"
+                >
                   {category.number}
                 </span>
 
-                <div>
+                <div className="why-category-heading-content">
+
                   <h3>{category.title}</h3>
 
                   <p>{category.subtitle}</p>
+
                 </div>
 
               </div>
 
 
-              <div className="why-category-items">
+              {/* BENEFIT ITEMS */}
 
-                {category.items.map((item, index) => (
+              <ul className="why-category-items">
 
-                  <div
+                {category.items.map((item) => (
+
+                  <li
                     className="why-benefit-item"
-                    key={index}
+                    key={item.title}
                   >
 
-                    <span className="why-benefit-symbol">
+                    <span
+                      className="why-benefit-symbol"
+                      aria-hidden="true"
+                    >
                       ✦
                     </span>
 
-                    <div>
+                    <div className="why-benefit-content">
 
                       <h4>{item.title}</h4>
 
@@ -169,11 +185,11 @@ function WhyChoose() {
 
                     </div>
 
-                  </div>
+                  </li>
 
                 ))}
 
-              </div>
+              </ul>
 
             </article>
 
@@ -186,14 +202,14 @@ function WhyChoose() {
 
         <div className="why-choose-bottom">
 
-          <span>✦</span>
+          <span aria-hidden="true">✦</span>
 
           <p>
             Tradition in every step. Excellence in every
             performance. Growth in every journey.
           </p>
 
-          <span>✦</span>
+          <span aria-hidden="true">✦</span>
 
         </div>
 

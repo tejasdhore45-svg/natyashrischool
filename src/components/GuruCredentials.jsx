@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "../styles/GuruCredentials.css";
 
 const certificates = [
@@ -23,11 +23,69 @@ const certificates = [
 function GuruCredentials() {
   const [selectedCertificate, setSelectedCertificate] = useState(null);
 
+  const closeButtonRef = useRef(null);
+  const triggerButtonRef = useRef(null);
+
+  // LIGHTBOX KEYBOARD & SCROLL MANAGEMENT
+
+  useEffect(() => {
+    if (!selectedCertificate) return;
+
+    const previousOverflow = document.body.style.overflow;
+
+    document.body.style.overflow = "hidden";
+
+    // Focus close button when lightbox opens
+    closeButtonRef.current?.focus();
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setSelectedCertificate(null);
+      }
+
+      // Keep keyboard focus inside the dialog
+      if (event.key === "Tab") {
+        event.preventDefault();
+        closeButtonRef.current?.focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+
+      document.body.style.overflow = previousOverflow;
+
+      // Return focus to the button that opened the certificate
+      triggerButtonRef.current?.focus();
+    };
+  }, [selectedCertificate]);
+
+
+  // OPEN CERTIFICATE
+
+  const openCertificate = (certificate, event) => {
+    triggerButtonRef.current = event.currentTarget;
+
+    setSelectedCertificate(certificate);
+  };
+
+
+  // CLOSE CERTIFICATE
+
+  const closeCertificate = () => {
+    setSelectedCertificate(null);
+  };
+
+
   return (
     <section
       id="guru-credentials"
       className="guru-credentials-section"
+      aria-labelledby="credentials-title"
     >
+
       <div className="guru-credentials-container">
 
         {/* SECTION HEADING */}
@@ -38,7 +96,7 @@ function GuruCredentials() {
             Recognition & Excellence
           </span>
 
-          <h2>
+          <h2 id="credentials-title">
             Guru's <span>Recognitions & Credentials</span>
           </h2>
 
@@ -51,6 +109,7 @@ function GuruCredentials() {
 
         </div>
 
+
         {/* CERTIFICATE CARDS */}
 
         <div className="credentials-grid">
@@ -62,6 +121,8 @@ function GuruCredentials() {
               key={certificate.id}
             >
 
+              {/* CERTIFICATE IMAGE */}
+
               <div className="credential-image-wrapper">
 
                 <img
@@ -71,7 +132,15 @@ function GuruCredentials() {
                   loading="lazy"
                 />
 
+                <span
+                  className="credential-image-overlay"
+                  aria-hidden="true"
+                ></span>
+
               </div>
+
+
+              {/* CERTIFICATE INFORMATION */}
 
               <div className="credential-content">
 
@@ -85,14 +154,27 @@ function GuruCredentials() {
 
                 <p>{certificate.description}</p>
 
+
+                {/* VIEW CERTIFICATE BUTTON */}
+
                 <button
                   type="button"
                   className="credential-view-button"
-                  onClick={() =>
-                    setSelectedCertificate(certificate)
+                  onClick={(event) =>
+                    openCertificate(certificate, event)
                   }
+                  aria-label={`View ${certificate.title}`}
                 >
-                  View Certificate <span>↗</span>
+
+                  <span>View Certificate</span>
+
+                  <span
+                    className="credential-button-arrow"
+                    aria-hidden="true"
+                  >
+                    ↗
+                  </span>
+
                 </button>
 
               </div>
@@ -105,13 +187,14 @@ function GuruCredentials() {
 
       </div>
 
+
       {/* CERTIFICATE LIGHTBOX */}
 
       {selectedCertificate && (
 
         <div
           className="credential-lightbox"
-          onClick={() => setSelectedCertificate(null)}
+          onClick={closeCertificate}
         >
 
           <div
@@ -119,21 +202,28 @@ function GuruCredentials() {
             role="dialog"
             aria-modal="true"
             aria-label={selectedCertificate.title}
-            onClick={(e) => e.stopPropagation()}
+            onClick={(event) => event.stopPropagation()}
           >
 
+            {/* CLOSE BUTTON */}
+
             <button
+              ref={closeButtonRef}
               type="button"
               className="credential-close-button"
-              onClick={() => setSelectedCertificate(null)}
+              onClick={closeCertificate}
               aria-label="Close certificate"
             >
               ×
             </button>
 
+
+            {/* FULL CERTIFICATE IMAGE */}
+
             <img
               src={selectedCertificate.image}
               alt={selectedCertificate.title}
+              className="credential-lightbox-image"
             />
 
           </div>
