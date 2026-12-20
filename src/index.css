@@ -1685,7 +1685,7 @@ button {
 
 
 /* ========================================
-   GURU — PREMIUM VERSION
+   GURU — PREMIUM RESPONSIVE SECTION
 ======================================== */
 
 .guru {
@@ -1723,7 +1723,9 @@ button {
   margin: 0 auto;
 }
 
-/* Section Heading */
+/* ========================================
+   SECTION HEADING
+======================================== */
 
 .guru-heading {
   margin-bottom: clamp(50px, 7vw, 75px);
@@ -1733,73 +1735,155 @@ button {
   color: var(--color-ivory);
 }
 
-/* Guru Grid */
+/* ========================================
+   GURU GRID
+======================================== */
 
 .guru-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  gap: clamp(45px, 7vw, 85px);
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(40px, 5vw, 70px);
+  align-items: start;
 }
 
-/* Guru Image */
+.guru-image,
+.guru-content {
+  min-width: 0;
+}
+
+/* ========================================
+   GURU IMAGE — FULL ORIGINAL PHOTO
+======================================== */
 
 .guru-image {
   position: relative;
   width: 100%;
-  max-width: 500px;
-  aspect-ratio: 4 / 5;
+  max-width: none;
+
+  height: auto;
+  aspect-ratio: auto;
+
   overflow: hidden;
+  isolation: isolate;
+
   background-color: #32151a;
+
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
 }
 
-.guru-image::after {
-  content: "";
-  position: absolute;
-  inset: 18px;
-  z-index: 2;
-  border: 1px solid rgba(214, 173, 91, 0.7);
-  pointer-events: none;
-  transition: inset 0.6s ease, border-color 0.6s ease;
-}
+/* Complete Original Photograph */
 
 .guru-image img {
-  width: 100%;
-  height: 100%;
+  position: relative;
   display: block;
-  object-fit: cover;
+
+  width: 100%;
+  height: auto;
+
+  max-width: 100%;
+
+  object-fit: contain;
   object-position: center;
-  transition: transform 0.9s cubic-bezier(0.2, 0.65, 0.3, 1);
+
+  transition:
+    transform 0.7s cubic-bezier(0.2, 0.65, 0.3, 1),
+    filter 0.7s ease;
 }
+
+/* Gold Frame */
+
+.guru-image::after {
+  content: "";
+
+  position: absolute;
+  inset: 18px;
+
+  z-index: 2;
+
+  border: 1px solid rgba(214, 173, 91, 0.7);
+
+  pointer-events: none;
+
+  transition:
+    inset 0.5s ease,
+    border-color 0.5s ease;
+}
+
+/* Desktop Hover */
 
 @media (hover: hover) and (pointer: fine) {
   .guru-image:hover img {
-    transform: scale(1.045);
+    transform: scale(1.025);
+    filter: brightness(1.04);
   }
 
   .guru-image:hover::after {
     inset: 23px;
-    border-color: rgba(214, 173, 91, 0.95);
+    border-color: var(--color-gold-light);
   }
 }
 
-/* Guru Content */
+/* Tablet and Mobile */
+
+@media (max-width: 900px) {
+  .guru-image {
+    width: min(100%, 520px);
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .guru-image {
+    width: 100%;
+    max-width: 480px;
+  }
+
+  .guru-image::after {
+    inset: 10px;
+  }
+}
+
+@media (max-width: 420px) {
+  .guru-image::after {
+    inset: 8px;
+  }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .guru-image img,
+  .guru-image::after {
+    transition: none !important;
+  }
+
+  .guru-image:hover img {
+    transform: none !important;
+  }
+}
+
+/* ========================================
+   GURU CONTENT
+======================================== */
 
 .guru-content {
   width: 100%;
-  max-width: 680px;
+  max-width: 700px;
 }
 
 /* Label */
 
 .guru-label {
   margin: 0 0 12px;
+
   color: var(--color-gold);
+
   font-size: 0.72rem;
   font-weight: 600;
+
   line-height: 1.5;
   letter-spacing: 0.18em;
+
   text-transform: uppercase;
 }
 
@@ -1807,11 +1891,17 @@ button {
 
 .guru-content h3 {
   margin: 0;
+
   font-family: var(--font-heading);
-  font-size: clamp(2.3rem, 5vw, 4.2rem);
+
+  font-size: clamp(2.5rem, 4.2vw, 4.2rem);
+
   font-weight: 500;
-  line-height: 1.04;
+  line-height: 1.08;
+
   color: var(--color-ivory);
+
+  overflow-wrap: anywhere;
 }
 
 .guru-content h3 span {
@@ -1819,45 +1909,60 @@ button {
   color: var(--color-gold);
 }
 
-/* Paragraphs */
+/* Introduction */
 
 .guru-introduction {
-  margin-top: 30px;
+  margin-top: 28px;
 }
 
+/* Paragraphs */
+
 .guru-content > p:not(.guru-label) {
-  max-width: 650px;
+  max-width: 680px;
+
   margin-bottom: 20px;
+
   color: rgba(248, 243, 232, 0.78);
-  font-size: clamp(0.9rem, 1.2vw, 0.98rem);
+
+  font-size: clamp(0.9rem, 1.1vw, 0.98rem);
+
   line-height: 1.85;
 }
 
-/* Details */
+/* ========================================
+   QUALIFICATIONS & EXPERIENCE
+======================================== */
 
 .guru-details {
-  margin-top: 32px;
-  padding-top: 24px;
+  margin-top: 30px;
+  padding-top: 23px;
+
   border-top: 1px solid rgba(214, 173, 91, 0.25);
 }
 
 .guru-details h4 {
   margin: 0 0 15px;
+
   color: var(--color-gold-light);
+
   font-family: var(--font-heading);
+
   font-size: 1.2rem;
   font-weight: 500;
+
   line-height: 1.4;
 }
 
 .guru-details ul {
   margin: 0;
   padding-left: 19px;
+
   color: rgba(248, 243, 232, 0.78);
 }
 
 .guru-details li {
   margin-bottom: 9px;
+
   font-size: 0.92rem;
   line-height: 1.65;
 }
@@ -1872,8 +1977,11 @@ button {
 
 .guru-awards {
   margin-top: 35px;
+
   padding: 26px 22px 24px;
+
   border: 1px solid rgba(214, 173, 91, 0.35);
+
   background: rgba(255, 255, 255, 0.025);
 }
 
@@ -1883,16 +1991,22 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
+
   gap: 13px;
+
   margin-bottom: 23px;
 }
 
 .guru-awards-heading h4 {
   margin: 0;
+
   color: var(--color-gold-light);
+
   font-family: var(--font-heading);
+
   font-size: 1.35rem;
   font-weight: 500;
+
   text-align: center;
 }
 
@@ -1905,23 +2019,34 @@ button {
 
 .guru-awards-grid {
   display: grid;
+
   grid-template-columns: repeat(2, minmax(0, 1fr));
+
   gap: 13px;
 }
 
-/* Individual Award Card */
+/* Award Card */
 
 .guru-award-card {
   position: relative;
+
   display: flex;
   flex-direction: column;
+
   align-items: center;
   justify-content: center;
+
+  min-width: 0;
   min-height: 125px;
+
   padding: 19px 14px;
+
   border: 1px solid rgba(214, 173, 91, 0.2);
+
   background: rgba(0, 0, 0, 0.09);
+
   text-align: center;
+
   transition:
     transform 0.3s ease,
     border-color 0.3s ease,
@@ -1933,10 +2058,14 @@ button {
 
 .guru-award-number {
   position: absolute;
+
   top: 9px;
   left: 11px;
+
   color: rgba(214, 173, 91, 0.55);
+
   font-family: var(--font-heading);
+
   font-size: 0.7rem;
   letter-spacing: 0.08em;
 }
@@ -1945,9 +2074,12 @@ button {
 
 .guru-award-icon {
   margin-bottom: 9px;
+
   color: var(--color-gold);
+
   font-size: 1.5rem;
   line-height: 1;
+
   transition: transform 0.3s ease;
 }
 
@@ -1955,11 +2087,17 @@ button {
 
 .guru-award-card h5 {
   margin: 0;
+
   color: var(--color-ivory);
+
   font-family: var(--font-heading);
+
   font-size: 1rem;
   font-weight: 500;
+
   line-height: 1.45;
+
+  overflow-wrap: anywhere;
 }
 
 /* Award Hover */
@@ -1967,8 +2105,11 @@ button {
 @media (hover: hover) and (pointer: fine) {
   .guru-award-card:hover {
     transform: translateY(-4px);
+
     border-color: var(--color-gold);
+
     background: rgba(214, 173, 91, 0.07);
+
     box-shadow: 0 9px 22px rgba(0, 0, 0, 0.15);
   }
 
@@ -1978,25 +2119,35 @@ button {
 }
 
 /* ========================================
-   CTA
+   CTA BUTTON
 ======================================== */
 
 .guru-button {
   display: inline-flex;
+
   align-items: center;
   justify-content: center;
+
   min-height: 48px;
+
   margin-top: 35px;
   padding: 0 26px;
+
   border: 1px solid var(--color-gold);
+
   background-color: transparent;
+
   color: var(--color-gold);
+
   font-size: 0.75rem;
   font-weight: 600;
+
   line-height: 1;
   letter-spacing: 0.1em;
+
   text-transform: uppercase;
   text-decoration: none;
+
   transition:
     background-color 0.3s ease,
     color 0.3s ease,
@@ -2004,11 +2155,16 @@ button {
     box-shadow 0.3s ease;
 }
 
+/* Button Hover */
+
 @media (hover: hover) and (pointer: fine) {
   .guru-button:hover {
     background-color: var(--color-gold);
+
     color: var(--color-maroon-dark);
+
     transform: translateY(-3px);
+
     box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
   }
 }
@@ -2019,20 +2175,16 @@ button {
 }
 
 /* ========================================
-   LARGE TABLET
+   LARGE DESKTOP
 ======================================== */
 
-@media (max-width: 1000px) {
+@media (min-width: 1400px) {
   .guru-grid {
-    gap: 50px;
+    gap: 75px;
   }
 
-  .guru-content h3 {
-    font-size: clamp(2.2rem, 5.5vw, 3.5rem);
-  }
-
-  .guru-content > p:not(.guru-label) {
-    line-height: 1.75;
+  .guru-content {
+    max-width: 720px;
   }
 }
 
@@ -2040,7 +2192,7 @@ button {
    TABLET
 ======================================== */
 
-@media (max-width: 850px) {
+@media (max-width: 900px) {
   .guru {
     padding: 85px 20px;
   }
@@ -2052,10 +2204,12 @@ button {
 
   .guru-image {
     width: min(100%, 520px);
+    aspect-ratio: 4 / 5;
     margin: 0 auto;
   }
 
   .guru-content {
+    width: 100%;
     max-width: 700px;
     margin: 0 auto;
   }
@@ -2084,6 +2238,7 @@ button {
 
   .guru-image {
     width: 100%;
+    max-width: 480px;
     aspect-ratio: 4 / 5;
   }
 
@@ -2091,19 +2246,16 @@ button {
     inset: 10px;
   }
 
-  .guru-content {
-    width: 100%;
-  }
-
   .guru-label {
     margin-bottom: 10px;
+
     font-size: 0.63rem;
     letter-spacing: 0.15em;
   }
 
   .guru-content h3 {
-    font-size: clamp(2.2rem, 10vw, 3.3rem);
-    line-height: 1.05;
+    font-size: clamp(2.2rem, 9vw, 3.3rem);
+    line-height: 1.08;
   }
 
   .guru-introduction {
@@ -2112,6 +2264,7 @@ button {
 
   .guru-content > p:not(.guru-label) {
     margin-bottom: 17px;
+
     font-size: 0.87rem;
     line-height: 1.75;
   }
@@ -2130,7 +2283,7 @@ button {
     line-height: 1.6;
   }
 
-  /* Awards Mobile */
+  /* Awards */
 
   .guru-awards {
     margin-top: 28px;
@@ -2159,18 +2312,13 @@ button {
     font-size: 0.88rem;
   }
 
+  /* CTA */
+
   .guru-button {
     width: 100%;
     max-width: 290px;
+
     margin-top: 28px;
-  }
-
-  .guru-award-card:active {
-    border-color: var(--color-gold);
-  }
-
-  .guru-button:active {
-    transform: scale(0.97);
   }
 }
 
@@ -2197,10 +2345,6 @@ button {
 
   .guru-content h3 {
     font-size: 2.15rem;
-  }
-
-  .guru-introduction {
-    margin-top: 20px;
   }
 
   .guru-content > p:not(.guru-label) {
@@ -2240,7 +2384,9 @@ button {
   }
 }
 
-/* Very Small Phones */
+/* ========================================
+   VERY SMALL PHONES
+======================================== */
 
 @media (max-width: 340px) {
   .guru {
@@ -2269,24 +2415,26 @@ button {
 }
 
 /* ========================================
-   REDUCED MOTION
+   ACCESSIBILITY — REDUCED MOTION
 ======================================== */
 
 @media (prefers-reduced-motion: reduce) {
   .guru-image img,
   .guru-image::after,
-  .guru-button,
   .guru-award-card,
-  .guru-award-icon {
-    transition: none;
+  .guru-award-icon,
+  .guru-button {
+    transition: none !important;
+    animation: none !important;
   }
 
   .guru-image:hover img,
-  .guru-button:hover,
-  .guru-award-card:hover {
-    transform: none;
+  .guru-award-card:hover,
+  .guru-button:hover {
+    transform: none !important;
   }
 }
+
 
 /* ========================================
    COURSES — FINAL PREMIUM VERSION
@@ -5548,15 +5696,34 @@ button {
 
 .contact {
   position: relative;
-  padding: clamp(85px, 9vw, 130px) 24px;
+
+  width: 100%;
+
+  padding: clamp(80px, 9vw, 130px) 24px;
+
   background: linear-gradient(
     180deg,
     var(--color-ivory) 0%,
     #f4ecdc 100%
   );
+
   color: var(--color-maroon-dark);
+
   overflow: hidden;
+
+  box-sizing: border-box;
 }
+
+
+/* =====================================================
+   BOX SIZING
+===================================================== */
+
+.contact,
+.contact * {
+  box-sizing: border-box;
+}
+
 
 /* =====================================================
    DECORATIVE ELEMENTS
@@ -5565,11 +5732,17 @@ button {
 .contact::before,
 .contact::after {
   content: "॥";
+
   position: absolute;
+
   font-family: var(--font-heading);
+
   font-size: 5rem;
+
   color: rgba(214, 173, 91, 0.12);
+
   pointer-events: none;
+
   user-select: none;
 }
 
@@ -5583,42 +5756,64 @@ button {
   bottom: 60px;
 }
 
+
 /* =====================================================
    CONTAINER
 ===================================================== */
 
 .contact-container {
   position: relative;
+
   z-index: 1;
+
   width: min(100%, 1180px);
+
   margin: 0 auto;
 }
+
 
 /* =====================================================
    SECTION HEADING
 ===================================================== */
 
 .contact .section-heading {
+  width: 100%;
+
   text-align: center;
 }
 
 .contact .section-heading h2 {
   margin-top: 12px;
+
   color: var(--color-maroon-dark);
+
   font-family: var(--font-heading);
-  font-size: clamp(2.4rem, 5vw, 4rem);
+
+  font-size: clamp(2.2rem, 5vw, 4rem);
+
   font-weight: 500;
+
   letter-spacing: -0.02em;
+
   line-height: 1.2;
 }
 
 .contact-intro {
   width: min(100%, 650px);
+
   margin: 25px auto 0;
+
   color: #66534c;
+
+  font-family: var(--font-body);
+
   font-size: 0.95rem;
+
   line-height: 1.9;
+
+  text-align: center;
 }
+
 
 /* =====================================================
    CONTACT GRID
@@ -5626,13 +5821,23 @@ button {
 
 .contact-grid {
   display: grid;
+
   grid-template-columns: repeat(2, minmax(0, 1fr));
+
   gap: 1px;
+
+  width: 100%;
+
   margin-top: 70px;
+
   background: rgba(116, 42, 47, 0.18);
+
   border: 1px solid rgba(116, 42, 47, 0.18);
-  box-shadow: 0 20px 60px rgba(70, 35, 25, 0.08);
+
+  box-shadow:
+    0 20px 60px rgba(70, 35, 25, 0.08);
 }
+
 
 /* =====================================================
    CONTACT CARDS
@@ -5640,32 +5845,52 @@ button {
 
 .contact-item {
   position: relative;
+
   display: flex;
+
   flex-direction: column;
+
   align-items: flex-start;
+
   justify-content: center;
+
+  width: 100%;
+
   min-width: 0;
+
   min-height: 210px;
-  padding: 38px 42px;
-  background: rgba(255, 252, 244, 0.88);
+
+  padding: clamp(25px, 3vw, 42px);
+
+  background: rgba(255, 252, 244, 0.92);
+
   overflow: hidden;
+
   transition:
     background-color 0.35s ease,
     box-shadow 0.35s ease;
 }
 
-/* Gold Accent */
+
+/* GOLD ACCENT */
 
 .contact-item::before {
   content: "";
+
   position: absolute;
+
   top: 0;
   left: 0;
+
   width: 3px;
+
   height: 0;
+
   background: var(--color-gold);
+
   transition: height 0.35s ease;
 }
+
 
 /* =====================================================
    CONTACT LABEL
@@ -5673,13 +5898,24 @@ button {
 
 .contact-label {
   display: block;
+
+  margin: 0;
+
   color: #a18148;
+
+  font-family: var(--font-body);
+
   font-size: 0.68rem;
+
   font-weight: 700;
+
   letter-spacing: 0.16em;
+
   line-height: 1.5;
+
   text-transform: uppercase;
 }
+
 
 /* =====================================================
    CONTACT LINKS
@@ -5687,56 +5923,109 @@ button {
 
 .contact-item > a {
   display: inline-flex;
+
   align-items: center;
+
   flex-wrap: wrap;
+
   gap: 8px;
+
+  width: fit-content;
+
   max-width: 100%;
-  margin-top: 25px;
+
+  margin-top: 22px;
+
   color: var(--color-maroon-dark);
+
   font-family: var(--font-heading);
-  font-size: clamp(1.05rem, 2vw, 1.4rem);
+
+  font-size: clamp(1rem, 1.8vw, 1.4rem);
+
   font-weight: 500;
+
   line-height: 1.6;
+
   text-decoration: none;
+
   overflow-wrap: anywhere;
+
+  word-break: normal;
+
   transition:
     color 0.3s ease,
     transform 0.3s ease;
 }
 
+
+/* ARROW */
+
 .contact-link-arrow {
   display: inline-block;
+
   flex-shrink: 0;
+
   font-family: Arial, sans-serif;
+
   font-size: 0.9rem;
+
   transition: transform 0.3s ease;
 }
+
 
 /* =====================================================
    CONTACT DESCRIPTION
 ===================================================== */
 
 .contact-item p {
+  width: 100%;
+
   max-width: 500px;
-  margin-top: 20px;
+
+  margin: 14px 0 0;
+
   color: #66534c;
+
+  font-family: var(--font-body);
+
   font-size: 0.88rem;
+
   line-height: 1.8;
 }
+
 
 /* =====================================================
    FEE LINK
 ===================================================== */
 
 .contact-item > .contact-fee-link {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 8px;
+
   margin-top: 15px;
-  font-family: inherit;
+
+  font-family: var(--font-body);
+
   font-size: 0.72rem;
+
   font-weight: 700;
+
   letter-spacing: 0.07em;
+
   line-height: 1.7;
+
   text-transform: uppercase;
 }
+
+.contact-fee-link span {
+  flex-shrink: 0;
+
+  transition: transform 0.3s ease;
+}
+
 
 /* =====================================================
    ADMISSION CTA
@@ -5744,47 +6033,76 @@ button {
 
 .contact-cta {
   position: relative;
+
   display: flex;
+
   align-items: center;
+
   justify-content: space-between;
+
   gap: 40px;
+
+  width: 100%;
+
   margin-top: 55px;
-  padding: 42px 45px;
+
+  padding: clamp(28px, 4vw, 42px);
+
   background: linear-gradient(
     135deg,
     var(--color-maroon-dark),
     #4d1c21
   );
+
   color: var(--color-ivory);
-  box-shadow: 0 20px 50px rgba(70, 25, 25, 0.18);
+
+  box-shadow:
+    0 20px 50px rgba(70, 25, 25, 0.18);
+
   overflow: hidden;
 }
 
-/* Gold Top Line */
+
+/* GOLD TOP LINE */
 
 .contact-cta::before {
   content: "";
+
   position: absolute;
+
   top: 0;
   left: 0;
+
   width: 100%;
+
   height: 2px;
+
   background: var(--color-gold);
 }
 
-/* Decorative Symbol */
+
+/* DECORATIVE SYMBOL */
 
 .contact-cta::after {
   content: "नृत्य";
+
   position: absolute;
+
   right: 30px;
+
   bottom: -25px;
+
   font-family: var(--font-heading);
+
   font-size: 7rem;
+
   color: rgba(214, 173, 91, 0.06);
+
   pointer-events: none;
+
   user-select: none;
 }
+
 
 /* =====================================================
    CTA CONTENT
@@ -5792,26 +6110,42 @@ button {
 
 .contact-cta-content {
   position: relative;
+
   z-index: 1;
+
+  min-width: 0;
 }
 
 .contact-cta-content > span {
   display: block;
+
   color: var(--color-gold);
+
+  font-family: var(--font-body);
+
   font-size: 0.68rem;
+
   font-weight: 700;
+
   letter-spacing: 0.16em;
+
   text-transform: uppercase;
 }
 
 .contact-cta h3 {
-  margin-top: 10px;
+  margin: 10px 0 0;
+
   color: var(--color-ivory);
+
   font-family: var(--font-heading);
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
+
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+
   font-weight: 500;
+
   line-height: 1.4;
 }
+
 
 /* =====================================================
    CTA BUTTON
@@ -5819,23 +6153,45 @@ button {
 
 .contact-cta-button {
   position: relative;
+
   z-index: 2;
+
   display: inline-flex;
+
   align-items: center;
+
   justify-content: center;
+
   gap: 10px;
+
   flex-shrink: 0;
+
+  max-width: 100%;
+
   padding: 15px 25px;
+
   border: 1px solid var(--color-gold);
+
   background: var(--color-gold);
+
   color: var(--color-maroon-dark);
+
+  font-family: var(--font-body);
+
   font-size: 0.7rem;
+
   font-weight: 700;
+
   letter-spacing: 0.08em;
+
   line-height: 1.5;
+
   text-align: center;
+
   text-transform: uppercase;
+
   text-decoration: none;
+
   transition:
     background-color 0.3s ease,
     color 0.3s ease,
@@ -5844,45 +6200,139 @@ button {
 }
 
 .contact-cta-button span {
+  flex-shrink: 0;
+
   font-size: 0.9rem;
+
   transition: transform 0.3s ease;
 }
 
+
 /* =====================================================
-   HOVER INTERACTIONS
+   PROFESSIONAL CONTACT HOVER EFFECTS
 ===================================================== */
+
+.contact-item {
+  position: relative;
+  isolation: isolate;
+
+  transition:
+    transform 0.35s ease,
+    background-color 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+/* Gold Accent Line */
+
+.contact-item::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 4px;
+  height: 0;
+
+  background: var(--color-gold);
+
+  transition: height 0.35s ease;
+}
+
+/* Desktop Hover */
 
 @media (hover: hover) and (pointer: fine) {
 
   .contact-item:hover {
-    background: var(--color-ivory);
-    box-shadow: 0 8px 25px rgba(70, 35, 25, 0.045);
+    z-index: 2;
+
+    transform: translateY(-5px);
+
+    background: #fffdf7;
+
+    box-shadow:
+      0 12px 30px rgba(74, 25, 32, 0.12);
   }
 
   .contact-item:hover::before {
     height: 100%;
   }
 
+  .contact-item > a {
+    transition:
+      color 0.3s ease,
+      transform 0.3s ease;
+  }
+
   .contact-item > a:hover {
-    color: var(--color-gold);
+    color: #a18148;
   }
 
   .contact-item > a:hover .contact-link-arrow {
-    transform: translateX(4px);
+    transform: translateX(5px);
   }
+
+  .contact-fee-link:hover span {
+    transform: translateX(5px);
+  }
+
+  /* Admission Button */
 
   .contact-cta-button:hover {
     background: transparent;
+
     color: var(--color-gold);
-    transform: translateY(-3px);
-    box-shadow: 0 8px 25px rgba(214, 173, 91, 0.15);
+
+    transform: translateY(-4px);
+
+    box-shadow:
+      0 10px 25px rgba(214, 173, 91, 0.2);
   }
 
   .contact-cta-button:hover span {
-    transform: translateX(4px);
+    transform: translateX(5px);
   }
 
 }
+
+
+/* =====================================================
+   TOUCH DEVICES
+===================================================== */
+
+@media (hover: none) {
+
+  .contact-item:active {
+    background: #fffdf7;
+  }
+
+  .contact-cta-button:active {
+    transform: scale(0.97);
+  }
+
+}
+
+
+/* =====================================================
+   REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .contact-item,
+  .contact-item::before,
+  .contact-item > a,
+  .contact-link-arrow,
+  .contact-fee-link span,
+  .contact-cta-button,
+  .contact-cta-button span {
+    transition: none !important;
+  }
+
+}
+
 
 /* =====================================================
    KEYBOARD ACCESSIBILITY
@@ -5890,8 +6340,10 @@ button {
 
 .contact a:focus-visible {
   outline: 2px solid var(--color-gold);
+
   outline-offset: 5px;
 }
+
 
 /* =====================================================
    TABLET
@@ -5900,7 +6352,7 @@ button {
 @media (max-width: 850px) {
 
   .contact {
-    padding: 100px 20px;
+    padding: 95px 22px;
   }
 
   .contact-grid {
@@ -5909,15 +6361,22 @@ button {
 
   .contact-item {
     min-height: 190px;
-    padding: 32px;
+
+    padding: 30px;
+  }
+
+  .contact-item > a {
+    font-size: 1.1rem;
   }
 
   .contact-cta {
-    padding: 35px;
     gap: 25px;
+
+    padding: 35px;
   }
 
 }
+
 
 /* =====================================================
    MOBILE
@@ -5940,22 +6399,27 @@ button {
 
   .contact-intro {
     margin-top: 20px;
+
     font-size: 0.86rem;
+
     line-height: 1.85;
   }
 
   .contact-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+
     margin-top: 45px;
   }
 
   .contact-item {
-    min-height: 165px;
+    min-height: 0;
+
     padding: 28px 25px;
   }
 
   .contact-item > a {
-    margin-top: 19px;
+    margin-top: 18px;
+
     font-size: 1.1rem;
   }
 
@@ -5965,23 +6429,30 @@ button {
 
   .contact-cta {
     flex-direction: column;
+
     align-items: flex-start;
+
     gap: 25px;
+
     margin-top: 40px;
+
     padding: 32px 25px;
   }
 
   .contact-cta-button {
     width: 100%;
+
     padding: 15px 18px;
   }
 
   .contact-cta::after {
     right: 10px;
+
     font-size: 5rem;
   }
 
 }
+
 
 /* =====================================================
    SMALL MOBILE
@@ -5994,12 +6465,15 @@ button {
   }
 
   .contact-item {
-    min-height: 155px;
     padding: 25px 20px;
   }
 
   .contact-item > a {
     font-size: 1rem;
+  }
+
+  .contact-item > .contact-fee-link {
+    font-size: 0.65rem;
   }
 
   .contact-cta {
@@ -6016,6 +6490,34 @@ button {
 
 }
 
+
+/* =====================================================
+   VERY SMALL MOBILE
+===================================================== */
+
+@media (max-width: 340px) {
+
+  .contact {
+    padding-left: 12px;
+
+    padding-right: 12px;
+  }
+
+  .contact-item {
+    padding: 23px 17px;
+  }
+
+  .contact-item > a {
+    font-size: 0.95rem;
+  }
+
+  .contact-cta {
+    padding: 25px 17px;
+  }
+
+}
+
+
 /* =====================================================
    TOUCH INTERACTIONS
 ===================================================== */
@@ -6029,6 +6531,7 @@ button {
 
 }
 
+
 /* =====================================================
    REDUCED MOTION ACCESSIBILITY
 ===================================================== */
@@ -6039,9 +6542,15 @@ button {
   .contact-item::before,
   .contact-item > a,
   .contact-link-arrow,
+  .contact-fee-link span,
   .contact-cta-button,
   .contact-cta-button span {
     transition: none !important;
+  }
+
+  .contact-item:hover,
+  .contact-cta-button:hover {
+    transform: none;
   }
 
 }
@@ -8818,22 +9327,21 @@ button {
 }
 
 
-
 /* ========================================
    VIDEO LIBRARY
 ======================================== */
 
 .videos {
   position: relative;
-
   padding: 120px 24px;
-
   overflow: hidden;
 
   background:
-    radial-gradient(circle at 15% 20%,
+    radial-gradient(
+      circle at 15% 20%,
       rgba(184, 145, 76, 0.07),
-      transparent 30%),
+      transparent 30%
+    ),
     var(--color-ivory);
 
   color: var(--color-maroon-dark);
@@ -8846,7 +9354,6 @@ button {
 
 .videos-container {
   width: min(100%, 1180px);
-
   margin: 0 auto;
 }
 
@@ -8857,13 +9364,10 @@ button {
 
 .videos-intro {
   width: min(100%, 650px);
-
   margin: 22px auto 0;
 
   font-family: var(--font-body);
-
   font-size: 0.95rem;
-
   line-height: 1.8;
 
   text-align: center;
@@ -8892,23 +9396,19 @@ button {
 ======================================== */
 
 .video-card {
+  width: 100%;
   min-width: 0;
+
+  overflow: hidden;
 
   background-color: rgba(255, 255, 255, 0.45);
 
   border: 1px solid rgba(184, 145, 76, 0.18);
 
-  overflow: hidden;
-
   transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-}
-
-.video-card:hover {
-  transform: translateY(-5px);
-
-  box-shadow: 0 18px 40px rgba(74, 25, 32, 0.12);
+    transform 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
 }
 
 
@@ -8926,35 +9426,139 @@ button {
   overflow: hidden;
 
   background-color: #000;
+
+  isolation: isolate;
 }
 
 
-/* YouTube iframe */
+/* ========================================
+   VIDEO THUMBNAIL
+======================================== */
+
+.video-thumbnail {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  padding: 0;
+  margin: 0;
+
+  overflow: hidden;
+
+  border: none;
+
+  background: #000;
+
+  cursor: pointer;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+
+/* THUMBNAIL IMAGE */
+
+.video-thumbnail img {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  max-width: none;
+
+  object-fit: cover;
+  object-position: center;
+
+  transition:
+    transform 0.6s ease,
+    filter 0.6s ease;
+}
+
+
+/* ========================================
+   PLAY BUTTON
+======================================== */
+
+.video-play-button {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 62px;
+  height: 62px;
+
+  transform: translate(-50%, -50%);
+
+  border: 1px solid rgba(255, 255, 255, 0.8);
+
+  border-radius: 50%;
+
+  background: rgba(85, 12, 28, 0.85);
+
+  color: #fff;
+
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.video-play-button span {
+  margin-left: 4px;
+
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+
+/* ========================================
+   YOUTUBE IFRAME
+======================================== */
 
 .video-wrapper iframe {
   position: absolute;
 
   inset: 0;
 
-  width: 100%;
-
-  height: 100%;
-
   display: block;
 
-  border: 0;
+  width: 100%;
+  height: 100%;
+
+  max-width: none;
+
+  margin: 0;
+  padding: 0;
+
+  border: none;
+
+  background: #000;
 }
 
 
 /* ========================================
-   VIDEO INFO
+   VIDEO INFORMATION
 ======================================== */
 
 .video-info {
   padding: 22px 24px 25px;
 }
 
-.video-info span {
+.video-category {
   display: block;
 
   margin-bottom: 8px;
@@ -8962,11 +9566,9 @@ button {
   font-family: var(--font-body);
 
   font-size: 0.65rem;
-
   font-weight: 600;
 
   letter-spacing: 0.12em;
-
   text-transform: uppercase;
 
   color: var(--color-gold);
@@ -8978,12 +9580,13 @@ button {
   font-family: var(--font-heading);
 
   font-size: 1.15rem;
-
   font-weight: 500;
 
   line-height: 1.45;
 
   color: var(--color-maroon-dark);
+
+  transition: color 0.3s ease;
 }
 
 
@@ -9009,7 +9612,6 @@ button {
   font-family: var(--font-body);
 
   font-size: 0.9rem;
-
   line-height: 1.8;
 
   color: rgba(74, 25, 32, 0.72);
@@ -9021,9 +9623,11 @@ button {
   align-items: center;
   justify-content: center;
 
-  min-height: 44px;
+  gap: 7px;
 
-  padding: 0 24px;
+  min-height: 46px;
+
+  padding: 0 26px;
 
   border: 1px solid var(--color-gold);
 
@@ -9031,23 +9635,85 @@ button {
 
   color: var(--color-maroon-dark);
 
-  font-size: 0.68rem;
+  font-family: var(--font-body);
 
+  font-size: 0.68rem;
   font-weight: 600;
 
   letter-spacing: 0.08em;
-
   text-transform: uppercase;
+
+  text-decoration: none;
 
   transition:
     background-color 0.3s ease,
-    transform 0.3s ease;
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-.youtube-cta a:hover {
-  background-color: var(--color-gold-light);
 
-  transform: translateY(-2px);
+/* ========================================
+   DESKTOP HOVER EFFECTS
+======================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .video-card:hover {
+    transform: translateY(-7px);
+
+    border-color: rgba(184, 145, 76, 0.65);
+
+    box-shadow:
+      0 20px 45px rgba(74, 25, 32, 0.12);
+  }
+
+  .video-card:hover .video-info h3 {
+    color: var(--color-gold);
+  }
+
+  .video-thumbnail:hover img {
+    transform: scale(1.04);
+    filter: brightness(0.85);
+  }
+
+  .video-thumbnail:hover .video-play-button {
+    background-color: var(--color-gold);
+
+    color: var(--color-maroon-dark);
+
+    transform: translate(-50%, -50%) scale(1.1);
+
+    box-shadow:
+      0 8px 25px rgba(0, 0, 0, 0.3);
+  }
+
+  .youtube-cta a:hover {
+    background-color: var(--color-gold-light);
+
+    border-color: var(--color-gold-light);
+
+    transform: translateY(-3px);
+
+    box-shadow:
+      0 8px 20px rgba(74, 25, 32, 0.12);
+  }
+
+}
+
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+.video-thumbnail:focus-visible {
+  outline: 3px solid var(--color-gold-light);
+  outline-offset: -5px;
+}
+
+.youtube-cta a:focus-visible {
+  outline: 2px solid var(--color-maroon-dark);
+  outline-offset: 4px;
 }
 
 
@@ -9074,6 +9740,7 @@ button {
   .video-info h3 {
     font-size: 1.05rem;
   }
+
 }
 
 
@@ -9088,7 +9755,9 @@ button {
   }
 
   .videos-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+
+    width: 100%;
 
     gap: 30px;
 
@@ -9097,6 +9766,7 @@ button {
 
   .video-card {
     width: 100%;
+    min-width: 0;
   }
 
   .video-wrapper {
@@ -9113,15 +9783,20 @@ button {
     font-size: 1rem;
   }
 
+  .video-play-button {
+    width: 55px;
+    height: 55px;
+  }
+
   .youtube-cta {
     margin-top: 55px;
-
     padding-top: 28px;
   }
 
   .youtube-cta p {
     font-size: 0.84rem;
   }
+
 }
 
 
@@ -9137,13 +9812,11 @@ button {
 
   .videos-intro {
     font-size: 0.85rem;
-
     line-height: 1.7;
   }
 
   .videos-grid {
     margin-top: 40px;
-
     gap: 25px;
   }
 
@@ -9151,12 +9824,17 @@ button {
     padding: 17px 18px 20px;
   }
 
-  .video-info span {
+  .video-category {
     font-size: 0.6rem;
   }
 
   .video-info h3 {
     font-size: 0.95rem;
+  }
+
+  .video-play-button {
+    width: 50px;
+    height: 50px;
   }
 
   .youtube-cta {
@@ -9165,9 +9843,9 @@ button {
 
   .youtube-cta a {
     width: 100%;
-
     padding: 0 18px;
   }
+
 }
 
 
@@ -9189,6 +9867,7 @@ button {
   .youtube-cta p {
     font-size: 0.8rem;
   }
+
 }
 
 
@@ -9199,9 +9878,19 @@ button {
 @media (prefers-reduced-motion: reduce) {
 
   .video-card,
+  .video-thumbnail img,
+  .video-play-button,
+  .video-info h3,
   .youtube-cta a {
-    transition: none;
+    transition: none !important;
   }
+
+  .video-card:hover,
+  .video-thumbnail:hover img,
+  .youtube-cta a:hover {
+    transform: none;
+  }
+
 }
 
 

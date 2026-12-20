@@ -7,7 +7,7 @@ function Guru() {
   ];
 
   return (
-    <section className="guru" id="guru">
+    <section className="guru" id="guru" aria-labelledby="guru-title">
       <div className="guru-container">
 
         {/* Section Heading */}
@@ -16,9 +16,9 @@ function Guru() {
             The Guiding Presence
           </p>
 
-          <h2>Meet the Guru</h2>
+          <h2 id="guru-title">Meet the Guru</h2>
 
-          <div className="section-line"></div>
+          <div className="section-line" aria-hidden="true"></div>
         </div>
 
         {/* Guru Content */}
@@ -26,10 +26,15 @@ function Guru() {
 
           {/* Guru Image */}
           <div className="guru-image">
-            <img
-              src="/images/guru_image.png"
-              alt="Guru Veenashri Vijaykumar Alange"
-            />
+            <div className="guru-image">
+              <img
+                src="/images/guru_image.png"
+                alt="Guru Veenashri Vijaykumar Alange, Founder and Bharatanatyam Guru of NatyaShri School of Performing Arts"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+
           </div>
 
           {/* Guru Information */}
@@ -104,25 +109,40 @@ function Guru() {
             {/* Awards & Recognition */}
             <div className="guru-awards">
               <div className="guru-awards-heading">
-                <span className="guru-awards-ornament" aria-hidden="true">
+                <span
+                  className="guru-awards-ornament"
+                  aria-hidden="true"
+                >
                   ✦
                 </span>
 
                 <h4>Awards & Recognition</h4>
 
-                <span className="guru-awards-ornament" aria-hidden="true">
+                <span
+                  className="guru-awards-ornament"
+                  aria-hidden="true"
+                >
                   ✦
                 </span>
               </div>
 
-              <div className="guru-awards-grid">
+              <div
+                className="guru-awards-grid"
+                aria-label="Awards and recognition"
+              >
                 {awards.map((award, index) => (
                   <div className="guru-award-card" key={award}>
-                    <span className="guru-award-number" aria-hidden="true">
+                    <span
+                      className="guru-award-number"
+                      aria-hidden="true"
+                    >
                       {String(index + 1).padStart(2, "0")}
                     </span>
 
-                    <span className="guru-award-icon" aria-hidden="true">
+                    <span
+                      className="guru-award-icon"
+                      aria-hidden="true"
+                    >
                       ✧
                     </span>
 
@@ -135,6 +155,7 @@ function Guru() {
             {/* CTA */}
             <a href="#admission" className="guru-button">
               Learn Under Guru
+              <span aria-hidden="true"> →</span>
             </a>
 
           </div>

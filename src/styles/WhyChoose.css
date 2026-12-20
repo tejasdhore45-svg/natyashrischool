@@ -1,101 +1,77 @@
-/* =====================================================
-   WHY CHOOSE NATYASHRI
-   FINAL PREMIUM DESIGN
-===================================================== */
+/* =========================================
+   WHY CHOOSE SECTION
+========================================= */
 
 .why-choose {
-  position: relative;
-
   padding: clamp(80px, 9vw, 120px) 24px;
-
   background: #fffdf8;
-
   color: var(--color-maroon-dark);
-
   overflow: hidden;
 }
 
-
 .why-choose-container {
   width: min(100%, var(--container-width));
-
   margin: 0 auto;
 }
 
-
-/* =====================================================
+/* =========================================
    SECTION HEADING
-===================================================== */
+========================================= */
 
 .why-choose-heading {
-  margin-bottom: clamp(45px, 6vw, 70px);
+  text-align: center;
+  margin-bottom: 55px;
 }
-
 
 .why-choose-heading h2 span {
   color: var(--color-gold);
 }
 
-
 .why-choose-heading > p {
   max-width: 650px;
-
   margin: 20px auto 0;
-
   color: #75635a;
-
   font-size: 0.94rem;
-
   line-height: 1.9;
 }
 
-
-/* =====================================================
-   CATEGORY GRID
-===================================================== */
+/* =========================================
+   CARD GRID
+========================================= */
 
 .why-choose-grid {
   display: grid;
-
   grid-template-columns: repeat(2, minmax(0, 1fr));
-
   gap: 22px;
-
-  align-items: stretch;
 }
 
-
-/* =====================================================
+/* =========================================
    CATEGORY CARD
-===================================================== */
+========================================= */
 
 .why-category-card {
   position: relative;
-
   min-width: 0;
-
   padding: clamp(25px, 3vw, 38px);
-
   overflow: hidden;
 
-  background: var(--color-ivory);
-
+  background: #fffdf8;
   border: 1px solid rgba(74, 23, 29, 0.12);
 
+  -webkit-tap-highlight-color: transparent;
+  touch-action: pan-y;
+
   transition:
-    transform 0.45s cubic-bezier(0.2, 0.65, 0.3, 1),
-    border-color 0.45s ease,
-    box-shadow 0.45s ease;
+    border-color 0.4s ease,
+    box-shadow 0.4s ease,
+    background-color 0.4s ease;
 }
 
-
-/* PREMIUM GOLD ACCENT */
+/* Gold top accent */
 
 .why-category-card::before {
   content: "";
-
   position: absolute;
-
   top: 0;
   left: 0;
 
@@ -104,116 +80,89 @@
 
   background: var(--color-gold);
 
-  transition: width 0.45s ease;
+  transition: width 0.4s ease;
 }
 
-
-/* =====================================================
-   CATEGORY HEADER
-===================================================== */
+/* =========================================
+   CARD HEADER
+========================================= */
 
 .why-category-header {
   display: flex;
-
   align-items: center;
-
   gap: 20px;
 
   padding-bottom: 25px;
-
   margin-bottom: 8px;
 
-  border-bottom: 1px solid rgba(198, 161, 91, 0.35);
+  border-bottom: 1px solid rgba(74, 23, 29, 0.1);
 }
 
-
-/* CATEGORY NUMBER */
-
 .why-category-number {
-  display: flex;
-
-  align-items: center;
-  justify-content: center;
-
   flex-shrink: 0;
 
   width: 55px;
   height: 55px;
 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid var(--color-gold);
+  border-radius: 50%;
+
   color: var(--color-gold);
 
   font-family: var(--font-heading);
-
   font-size: 1.35rem;
 
-  border: 1px solid rgba(198, 161, 91, 0.55);
-
-  border-radius: 50%;
-
   transition:
-    color 0.4s ease,
-    background 0.4s ease,
-    border-color 0.4s ease,
-    transform 0.4s ease;
+    background-color 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease;
 }
-
-
-/* CATEGORY TITLE */
 
 .why-category-heading-content {
   min-width: 0;
 }
 
-
-.why-category-header h3 {
-  margin-bottom: 5px;
-
-  color: var(--color-maroon);
+.why-category-heading-content h3 {
+  margin: 0;
 
   font-family: var(--font-heading);
-
   font-size: clamp(1.3rem, 2vw, 1.65rem);
+  font-weight: 500;
 
-  font-weight: 600;
-
-  line-height: 1.35;
+  color: var(--color-maroon-dark);
 
   transition: color 0.35s ease;
 }
 
+.why-category-heading-content p {
+  margin: 6px 0 0;
 
-.why-category-header p {
-  color: #8b776b;
-
-  font-size: 0.78rem;
-
+  color: #75635a;
+  font-size: 0.82rem;
   line-height: 1.6;
 }
 
-
-/* =====================================================
+/* =========================================
    BENEFIT ITEMS
-===================================================== */
+========================================= */
 
 .why-category-items {
   display: flex;
-
   flex-direction: column;
 
-  gap: 0;
-
-  margin: 0;
   padding: 0;
+  margin: 0;
 
   list-style: none;
 }
 
-
 .why-benefit-item {
   display: flex;
-
   align-items: flex-start;
-
   gap: 15px;
 
   padding: 22px 0;
@@ -221,467 +170,277 @@
   border-bottom: 1px solid rgba(74, 23, 29, 0.08);
 }
 
-
 .why-benefit-item:last-child {
-  padding-bottom: 5px;
-
   border-bottom: none;
 }
-
-
-/* BENEFIT SYMBOL */
 
 .why-benefit-symbol {
   flex-shrink: 0;
 
-  margin-top: 3px;
-
   color: var(--color-gold);
+  font-size: 1rem;
 
-  font-size: 0.95rem;
-
-  line-height: 1.4;
-
-  transition:
-    transform 0.4s ease,
-    color 0.4s ease;
+  transition: transform 0.35s ease;
 }
-
-
-/* BENEFIT CONTENT */
 
 .why-benefit-content {
   min-width: 0;
 }
 
-
-.why-benefit-item h4 {
-  margin-bottom: 7px;
+.why-benefit-content h4 {
+  margin: 0 0 7px;
 
   color: var(--color-maroon-dark);
 
   font-family: var(--font-heading);
-
   font-size: 1.05rem;
-
-  font-weight: 600;
-
-  line-height: 1.4;
+  font-weight: 500;
 }
 
+.why-benefit-content p {
+  margin: 0;
 
-.why-benefit-item p {
   color: #75635a;
-
-  font-size: 0.82rem;
-
+  font-size: 0.85rem;
   line-height: 1.8;
 }
 
-
-/* =====================================================
-   PREMIUM CATEGORY HOVER EFFECT
-===================================================== */
+/* =========================================
+   DESKTOP HOVER EFFECT
+========================================= */
 
 @media (hover: hover) and (pointer: fine) {
-
   .why-category-card:hover {
-
-    transform: translateY(-6px);
-
-    border-color: rgba(198, 161, 91, 0.55);
-
-    box-shadow:
-      0 18px 40px rgba(43, 13, 17, 0.075);
-
+    border-color: rgba(198, 161, 91, 0.7);
+    box-shadow: 0 18px 40px rgba(43, 13, 17, 0.09);
   }
-
-
-  /* GOLD ACCENT ANIMATION */
 
   .why-category-card:hover::before {
-
     width: 100%;
-
   }
-
-
-  /* NUMBER CIRCLE */
 
   .why-category-card:hover .why-category-number {
-
-    color: var(--color-ivory);
-
-    background: var(--color-maroon);
-
-    border-color: var(--color-maroon);
-
-    transform: scale(1.04);
-
+    background: var(--color-maroon-dark);
+    color: #fffdf8;
+    border-color: var(--color-maroon-dark);
   }
 
-
-  /* CATEGORY TITLE */
-
-  .why-category-card:hover .why-category-header h3 {
-
+  .why-category-card:hover .why-category-heading-content h3 {
     color: var(--color-gold);
-
   }
-
-
-  /* DECORATIVE SYMBOL */
 
   .why-category-card:hover .why-benefit-symbol {
-
     transform: translateX(3px);
-
   }
-
 }
 
+/* =========================================
+   MOBILE / TOUCH ACTIVE EFFECT
+========================================= */
 
-/* =====================================================
+.why-category-card.touch-active {
+  border-color: rgba(198, 161, 91, 0.7);
+  box-shadow: 0 12px 30px rgba(43, 13, 17, 0.08);
+}
+
+.why-category-card.touch-active::before {
+  width: 100%;
+}
+
+.why-category-card.touch-active .why-category-number {
+  background: var(--color-maroon-dark);
+  color: #fffdf8;
+  border-color: var(--color-maroon-dark);
+}
+
+.why-category-card.touch-active .why-category-heading-content h3 {
+  color: var(--color-gold);
+}
+
+.why-category-card.touch-active .why-benefit-symbol {
+  transform: translateX(3px);
+}
+
+/* =========================================
    BOTTOM MESSAGE
-===================================================== */
+========================================= */
 
 .why-choose-bottom {
   display: flex;
-
   align-items: center;
   justify-content: center;
+  gap: 18px;
 
-  gap: 22px;
-
-  margin-top: 55px;
-
+  margin-top: 50px;
   text-align: center;
 }
 
-
 .why-choose-bottom span {
-  flex-shrink: 0;
-
   color: var(--color-gold);
-
-  font-size: 1.1rem;
-
-  transition:
-    transform 0.4s ease,
-    color 0.4s ease;
+  font-size: 1rem;
 }
-
 
 .why-choose-bottom p {
-  color: var(--color-maroon);
+  margin: 0;
+
+  color: var(--color-maroon-dark);
 
   font-family: var(--font-heading);
-
-  font-size: clamp(1rem, 2vw, 1.25rem);
-
+  font-size: 1.1rem;
   font-style: italic;
-
-  line-height: 1.7;
 }
 
-
-/* BOTTOM MESSAGE HOVER */
-
-@media (hover: hover) and (pointer: fine) {
-
-  .why-choose-bottom:hover span:first-child {
-
-    transform: translateX(-4px);
-
-  }
-
-
-  .why-choose-bottom:hover span:last-child {
-
-    transform: translateX(4px);
-
-  }
-
-}
-
-
-/* =====================================================
-   TABLET RESPONSIVENESS
-===================================================== */
+/* =========================================
+   TABLET
+========================================= */
 
 @media (max-width: 900px) {
-
   .why-choose-grid {
-
     gap: 18px;
-
   }
-
 
   .why-category-card {
-
     padding: 25px 22px;
-
   }
-
 
   .why-category-header {
-
     gap: 15px;
-
   }
 
-
   .why-category-number {
-
     width: 50px;
     height: 50px;
-
-    font-size: 1.2rem;
-
   }
-
 }
 
-
-/* =====================================================
-   MOBILE RESPONSIVENESS
-===================================================== */
+/* =========================================
+   MOBILE
+========================================= */
 
 @media (max-width: 600px) {
-
   .why-choose {
-
     padding: 75px 18px;
-
   }
-
-
-  /* SECTION HEADING */
 
   .why-choose-heading {
-
     margin-bottom: 40px;
-
   }
-
 
   .why-choose-heading > p {
-
     font-size: 0.86rem;
-
   }
-
-
-  /* CATEGORY GRID */
 
   .why-choose-grid {
-
     grid-template-columns: 1fr;
-
     gap: 18px;
-
   }
-
-
-  /* CATEGORY CARD */
 
   .why-category-card {
-
     padding: 27px 23px;
-
   }
-
-
-  /* CATEGORY HEADER */
 
   .why-category-header {
-
     gap: 15px;
-
     padding-bottom: 20px;
-
   }
 
-
   .why-category-number {
-
     width: 48px;
     height: 48px;
-
-    font-size: 1.15rem;
-
   }
 
-
-  .why-category-header h3 {
-
+  .why-category-heading-content h3 {
     font-size: 1.35rem;
-
   }
 
-
-  .why-category-header p {
-
+  .why-category-heading-content p {
     font-size: 0.76rem;
-
   }
-
-
-  /* BENEFIT ITEMS */
 
   .why-benefit-item {
-
     padding: 19px 0;
-
   }
 
-
-  .why-benefit-item h4 {
-
+  .why-benefit-content h4 {
     font-size: 1rem;
-
   }
 
-
-  .why-benefit-item p {
-
+  .why-benefit-content p {
     font-size: 0.81rem;
-
   }
-
-
-  /* BOTTOM MESSAGE */
 
   .why-choose-bottom {
-
     gap: 12px;
-
     margin-top: 40px;
-
   }
-
 
   .why-choose-bottom p {
-
     font-size: 1rem;
-
   }
-
 
   .why-choose-bottom span {
-
     font-size: 0.9rem;
-
   }
 
+  /* Prevent mobile animation blur */
+  .why-category-card,
+  .why-category-number,
+  .why-category-heading-content h3,
+  .why-benefit-symbol {
+    transform: none;
+  }
 }
 
-
-/* =====================================================
+/* =========================================
    SMALL MOBILE
-===================================================== */
+========================================= */
 
 @media (max-width: 380px) {
-
   .why-choose {
-
-    padding-left: 15px;
     padding-right: 15px;
-
+    padding-left: 15px;
   }
-
 
   .why-category-card {
-
     padding: 23px 18px;
-
   }
-
 
   .why-category-header {
-
     gap: 12px;
-
   }
-
 
   .why-category-number {
-
     width: 44px;
     height: 44px;
-
-    font-size: 1.05rem;
-
   }
 
-
-  .why-category-header h3 {
-
+  .why-category-heading-content h3 {
     font-size: 1.2rem;
-
   }
-
 
   .why-benefit-item {
-
     gap: 11px;
-
   }
-
 
   .why-choose-bottom {
-
     gap: 8px;
-
   }
-
 
   .why-choose-bottom p {
-
     font-size: 0.91rem;
-
   }
-
 }
 
-
-/* =====================================================
-   REDUCED MOTION ACCESSIBILITY
-===================================================== */
+/* =========================================
+   REDUCED MOTION
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
-
   .why-category-card,
   .why-category-card::before,
   .why-category-number,
-  .why-category-header h3,
-  .why-benefit-symbol,
-  .why-choose-bottom span {
-
+  .why-category-heading-content h3,
+  .why-benefit-symbol {
     transition: none !important;
-
   }
-
-
-  .why-category-card:hover {
-
-    transform: none;
-
-  }
-
-
-  .why-category-card:hover .why-category-number {
-
-    transform: none;
-
-  }
-
-
-  .why-category-card:hover .why-benefit-symbol {
-
-    transform: none;
-
-  }
-
 }

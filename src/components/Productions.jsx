@@ -74,9 +74,10 @@ function Productions() {
   const [activeGallery, setActiveGallery] = useState(null);
 
   const closeButtonRef = useRef(null);
+  const galleryDialogRef = useRef(null);
   const galleryTriggerRef = useRef(null);
 
-  // Gallery keyboard accessibility and background scroll control
+  // Gallery accessibility and background scroll control
   useEffect(() => {
     if (!activeGallery) return;
 
@@ -87,14 +88,43 @@ function Productions() {
     closeButtonRef.current?.focus();
 
     const handleKeyDown = (event) => {
+      // Close gallery using Escape
       if (event.key === "Escape") {
         setActiveGallery(null);
+        return;
       }
 
-      // Keep keyboard focus inside the gallery dialog
+      // Manage keyboard focus inside the dialog
       if (event.key === "Tab") {
-        event.preventDefault();
-        closeButtonRef.current?.focus();
+        const focusableElements =
+          galleryDialogRef.current?.querySelectorAll(
+            'button:not([disabled]), a[href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          );
+
+        const focusable = Array.from(focusableElements || []);
+
+        if (focusable.length === 0) {
+          event.preventDefault();
+          galleryDialogRef.current?.focus();
+          return;
+        }
+
+        const firstElement = focusable[0];
+        const lastElement = focusable[focusable.length - 1];
+
+        if (
+          event.shiftKey &&
+          document.activeElement === firstElement
+        ) {
+          event.preventDefault();
+          lastElement.focus();
+        } else if (
+          !event.shiftKey &&
+          document.activeElement === lastElement
+        ) {
+          event.preventDefault();
+          firstElement.focus();
+        }
       }
     };
 
@@ -126,7 +156,7 @@ function Productions() {
     >
       <div className="productions-container">
 
-        {/* Section Heading */}
+        {/* SECTION HEADING */}
 
         <div className="section-heading productions-heading">
           <span className="section-eyebrow">
@@ -144,10 +174,9 @@ function Productions() {
           </p>
         </div>
 
-        {/* Production Cards */}
+        {/* PRODUCTION CARDS */}
 
         <div className="productions-list">
-
           {productions.map((production, index) => (
             <article
               className={`production-card ${
@@ -157,10 +186,9 @@ function Productions() {
               aria-labelledby={`production-title-${production.number}`}
             >
 
-              {/* Featured Image */}
+              {/* FEATURED IMAGE */}
 
               <div className="production-gallery">
-
                 <img
                   src={production.images[0]}
                   alt={`${production.name} featured Bharatanatyam performance`}
@@ -170,7 +198,6 @@ function Productions() {
                 />
 
                 <div className="production-gallery-overlay">
-
                   <span>
                     {production.images.length} Photographs
                   </span>
@@ -181,17 +208,16 @@ function Productions() {
                       openGallery(production, event)
                     }
                     aria-label={`View ${production.name} photo gallery`}
+                    aria-haspopup="dialog"
                   >
                     View Gallery <span aria-hidden="true">→</span>
                   </button>
-
                 </div>
               </div>
 
-              {/* Production Information */}
+              {/* PRODUCTION INFORMATION */}
 
               <div className="production-content">
-
                 <span className="production-category">
                   {production.category}
                 </span>
@@ -218,7 +244,7 @@ function Productions() {
                   <span></span>
                 </div>
 
-                {/* Concept */}
+                {/* CONCEPT */}
 
                 <h5>Concept</h5>
 
@@ -226,41 +252,37 @@ function Productions() {
                   {production.concept}
                 </p>
 
-                {/* Highlights */}
+                {/* HIGHLIGHTS */}
 
                 <h5>Production Highlights</h5>
 
                 <ul className="production-highlights">
-
                   {production.highlights.map((highlight, i) => (
                     <li key={`${production.number}-${i}`}>
                       <span aria-hidden="true">✦</span>
+
                       <span className="production-highlight-text">
                         {highlight}
                       </span>
                     </li>
                   ))}
-
                 </ul>
 
-                {/* Artistic Significance */}
+                {/* ARTISTIC SIGNIFICANCE */}
 
                 <h5>Artistic Significance</h5>
 
                 <p className="production-significance">
                   {production.significance}
                 </p>
-
               </div>
             </article>
           ))}
-
         </div>
 
-        {/* Closing Statement */}
+        {/* CLOSING STATEMENT */}
 
         <div className="productions-footer">
-
           <span aria-hidden="true">✦</span>
 
           <p>
@@ -269,28 +291,28 @@ function Productions() {
           </p>
 
           <span aria-hidden="true">✦</span>
-
         </div>
-
       </div>
 
-      {/* Image Gallery Modal */}
+      {/* IMAGE GALLERY MODAL */}
 
       {activeGallery && (
-
         <div
           className="production-lightbox"
-          onClick={closeGallery}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) {
+              closeGallery();
+            }
+          }}
         >
-
           <div
+            ref={galleryDialogRef}
             className="production-lightbox-content"
             role="dialog"
             aria-modal="true"
             aria-labelledby="production-lightbox-title"
-            onClick={(event) => event.stopPropagation()}
+            tabIndex="-1"
           >
-
             <button
               ref={closeButtonRef}
               type="button"
@@ -314,9 +336,7 @@ function Productions() {
             </p>
 
             <div className="production-lightbox-grid">
-
               {activeGallery.images.map((image, index) => (
-
                 <img
                   key={image}
                   src={image}
@@ -324,17 +344,11 @@ function Productions() {
                   loading="lazy"
                   decoding="async"
                 />
-
               ))}
-
             </div>
-
           </div>
-
         </div>
-
       )}
-
     </section>
   );
 }

@@ -26,7 +26,7 @@ function GuruCredentials() {
   const closeButtonRef = useRef(null);
   const triggerButtonRef = useRef(null);
 
-  // LIGHTBOX KEYBOARD & SCROLL MANAGEMENT
+  // LIGHTBOX KEYBOARD AND SCROLL MANAGEMENT
 
   useEffect(() => {
     if (!selectedCertificate) return;
@@ -35,7 +35,6 @@ function GuruCredentials() {
 
     document.body.style.overflow = "hidden";
 
-    // Focus close button when lightbox opens
     closeButtonRef.current?.focus();
 
     const handleKeyDown = (event) => {
@@ -43,7 +42,7 @@ function GuruCredentials() {
         setSelectedCertificate(null);
       }
 
-      // Keep keyboard focus inside the dialog
+      // Only one focusable element exists inside the dialog.
       if (event.key === "Tab") {
         event.preventDefault();
         closeButtonRef.current?.focus();
@@ -57,11 +56,9 @@ function GuruCredentials() {
 
       document.body.style.overflow = previousOverflow;
 
-      // Return focus to the button that opened the certificate
       triggerButtonRef.current?.focus();
     };
   }, [selectedCertificate]);
-
 
   // OPEN CERTIFICATE
 
@@ -71,13 +68,11 @@ function GuruCredentials() {
     setSelectedCertificate(certificate);
   };
 
-
   // CLOSE CERTIFICATE
 
   const closeCertificate = () => {
     setSelectedCertificate(null);
   };
-
 
   return (
     <section
@@ -85,13 +80,11 @@ function GuruCredentials() {
       className="guru-credentials-section"
       aria-labelledby="credentials-title"
     >
-
       <div className="guru-credentials-container">
 
         {/* SECTION HEADING */}
 
         <div className="section-heading credentials-heading">
-
           <span className="section-eyebrow">
             Recognition & Excellence
           </span>
@@ -106,16 +99,12 @@ function GuruCredentials() {
             a commitment to the heritage and excellence
             of Bharatanatyam.
           </p>
-
         </div>
-
 
         {/* CERTIFICATE CARDS */}
 
         <div className="credentials-grid">
-
           {certificates.map((certificate) => (
-
             <article
               className="credential-card"
               key={certificate.id}
@@ -124,28 +113,26 @@ function GuruCredentials() {
               {/* CERTIFICATE IMAGE */}
 
               <div className="credential-image-wrapper">
-
                 <img
                   src={certificate.image}
                   alt={certificate.title}
                   className="credential-image"
                   loading="lazy"
+                  decoding="async"
                 />
 
                 <span
                   className="credential-image-overlay"
                   aria-hidden="true"
-                ></span>
-
+                />
               </div>
-
 
               {/* CERTIFICATE INFORMATION */}
 
               <div className="credential-content">
-
                 <span className="credential-label">
-                  CERTIFICATE {String(certificate.id).padStart(2, "0")}
+                  CERTIFICATE{" "}
+                  {String(certificate.id).padStart(2, "0")}
                 </span>
 
                 <h3>{certificate.title}</h3>
@@ -153,7 +140,6 @@ function GuruCredentials() {
                 <h4>{certificate.subtitle}</h4>
 
                 <p>{certificate.description}</p>
-
 
                 {/* VIEW CERTIFICATE BUTTON */}
 
@@ -165,7 +151,6 @@ function GuruCredentials() {
                   }
                   aria-label={`View ${certificate.title}`}
                 >
-
                   <span>View Certificate</span>
 
                   <span
@@ -174,29 +159,20 @@ function GuruCredentials() {
                   >
                     ↗
                   </span>
-
                 </button>
-
               </div>
-
             </article>
-
           ))}
-
         </div>
-
       </div>
-
 
       {/* CERTIFICATE LIGHTBOX */}
 
       {selectedCertificate && (
-
         <div
           className="credential-lightbox"
           onClick={closeCertificate}
         >
-
           <div
             className="credential-lightbox-content"
             role="dialog"
@@ -217,21 +193,17 @@ function GuruCredentials() {
               ×
             </button>
 
-
             {/* FULL CERTIFICATE IMAGE */}
 
             <img
               src={selectedCertificate.image}
               alt={selectedCertificate.title}
               className="credential-lightbox-image"
+              decoding="async"
             />
-
           </div>
-
         </div>
-
       )}
-
     </section>
   );
 }

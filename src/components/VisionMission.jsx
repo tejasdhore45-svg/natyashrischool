@@ -52,13 +52,11 @@ function VisionMission() {
       className="vision-mission"
       aria-labelledby="vision-section-title"
     >
-
       <div className="vision-mission-container">
 
         {/* SECTION INTRODUCTION */}
 
         <div className="section-heading vision-section-heading">
-
           <span className="section-eyebrow">
             Our Identity & Values
           </span>
@@ -72,16 +70,12 @@ function VisionMission() {
             we believe in nurturing the beauty, discipline and
             spiritual essence of Bharatanatyam.
           </p>
-
         </div>
-
 
         {/* VISION */}
 
         <article className="vision-card">
-
           <div className="vision-card-content">
-
             <span className="vision-label">
               01 — Our Vision
             </span>
@@ -104,14 +98,12 @@ function VisionMission() {
               the beauty of Bharatanatyam to audiences across
               the world.
             </p>
-
           </div>
 
           <div
             className="vision-card-decoration"
             aria-hidden="true"
           >
-
             <span className="vision-decoration-symbol">
               नृत्यम्
             </span>
@@ -121,20 +113,14 @@ function VisionMission() {
             <span className="vision-decoration-caption">
               The Art of Expression
             </span>
-
           </div>
-
         </article>
-
 
         {/* MISSION */}
 
         <div className="mission-section">
-
           <div className="mission-heading">
-
             <div>
-
               <span className="vision-label">
                 02 — Our Mission
               </span>
@@ -142,7 +128,6 @@ function VisionMission() {
               <h3>
                 Our Commitment to <span>Excellence</span>
               </h3>
-
             </div>
 
             <p>
@@ -150,19 +135,14 @@ function VisionMission() {
               traditional values, systematic training and
               innovative learning methods.
             </p>
-
           </div>
 
-
           <div className="mission-grid">
-
             {missionPoints.map((point) => (
-
               <article
                 className="mission-card"
                 key={point.number}
               >
-
                 <span className="mission-number">
                   {point.number}
                 </span>
@@ -170,20 +150,14 @@ function VisionMission() {
                 <h4>{point.title}</h4>
 
                 <p>{point.description}</p>
-
               </article>
-
             ))}
-
           </div>
-
         </div>
-
 
         {/* PHILOSOPHY */}
 
         <article className="philosophy-card">
-
           <span className="philosophy-label">
             03 — Our Philosophy
           </span>
@@ -215,11 +189,9 @@ function VisionMission() {
             we celebrate the spiritual depth, artistic beauty
             and timeless wisdom of Indian classical dance.
           </p>
-
         </article>
 
       </div>
-
     </section>
   );
 }

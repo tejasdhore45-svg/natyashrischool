@@ -18,7 +18,7 @@ function Contact() {
     >
       <div className="contact-container">
 
-        {/* Section Heading */}
+        {/* SECTION HEADING */}
 
         <div className="section-heading">
 
@@ -30,7 +30,10 @@ function Contact() {
             Contact NatyaShri
           </h2>
 
-          <div className="section-line" aria-hidden="true"></div>
+          <div
+            className="section-line"
+            aria-hidden="true"
+          ></div>
 
           <p className="contact-intro">
             Have questions about courses, batches, admissions
@@ -39,11 +42,12 @@ function Contact() {
 
         </div>
 
-        {/* Contact Grid */}
+
+        {/* CONTACT GRID */}
 
         <div className="contact-grid">
 
-          {/* Phone */}
+          {/* PHONE */}
 
           <article className="contact-item">
 
@@ -60,7 +64,8 @@ function Contact() {
 
           </article>
 
-          {/* WhatsApp */}
+
+          {/* WHATSAPP */}
 
           <article className="contact-item">
 
@@ -75,14 +80,20 @@ function Contact() {
               aria-label="Chat with NatyaShri on WhatsApp"
             >
               Chat with NatyaShri
-              <span className="contact-link-arrow" aria-hidden="true">
+
+              <span
+                className="contact-link-arrow"
+                aria-hidden="true"
+              >
                 →
               </span>
+
             </a>
 
           </article>
 
-          {/* Email */}
+
+          {/* EMAIL */}
 
           <article className="contact-item">
 
@@ -99,7 +110,8 @@ function Contact() {
 
           </article>
 
-          {/* Fee Details */}
+
+          {/* FEE DETAILS */}
 
           <article className="contact-item">
 
@@ -119,14 +131,19 @@ function Contact() {
               aria-label="Get current fee details from NatyaShri on WhatsApp"
             >
               Get Fee Details on WhatsApp
-              <span aria-hidden="true">→</span>
+
+              <span aria-hidden="true">
+                →
+              </span>
+
             </a>
 
           </article>
 
         </div>
 
-        {/* Admission CTA */}
+
+        {/* ADMISSION CTA */}
 
         <div className="contact-cta">
 
@@ -147,7 +164,11 @@ function Contact() {
             className="contact-cta-button"
           >
             Enquire for Admission
-            <span aria-hidden="true">→</span>
+
+            <span aria-hidden="true">
+              →
+            </span>
+
           </a>
 
         </div>

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import "../styles/WhyChoose.css";
 
 const benefits = [
@@ -23,7 +24,6 @@ const benefits = [
       },
     ],
   },
-
   {
     number: "02",
     title: "Complete Dance Education",
@@ -46,7 +46,6 @@ const benefits = [
       },
     ],
   },
-
   {
     number: "03",
     title: "Artistic Development",
@@ -69,7 +68,6 @@ const benefits = [
       },
     ],
   },
-
   {
     number: "04",
     title: "Beyond the Classroom",
@@ -95,19 +93,24 @@ const benefits = [
 ];
 
 function WhyChoose() {
+  const [activeCard, setActiveCard] = useState(null);
+
+  const handleCardClick = (number) => {
+    setActiveCard((previous) =>
+      previous === number ? null : number
+    );
+  };
+
   return (
     <section
       id="why-choose"
       className="why-choose"
       aria-labelledby="why-choose-title"
     >
-
       <div className="why-choose-container">
 
         {/* SECTION HEADING */}
-
         <div className="section-heading why-choose-heading">
-
           <span className="section-eyebrow">
             The NatyaShri Experience
           </span>
@@ -122,25 +125,21 @@ function WhyChoose() {
             exploration rooted in the timeless tradition of
             Bharatanatyam.
           </p>
-
         </div>
 
-
         {/* BENEFIT CATEGORIES */}
-
         <div className="why-choose-grid">
-
           {benefits.map((category) => (
-
             <article
-              className="why-category-card"
+              className={`why-category-card ${
+                activeCard === category.number ? "touch-active" : ""
+              }`}
               key={category.number}
+              onClick={() => handleCardClick(category.number)}
             >
 
               {/* CATEGORY HEADER */}
-
               <div className="why-category-header">
-
                 <span
                   className="why-category-number"
                   aria-hidden="true"
@@ -149,27 +148,18 @@ function WhyChoose() {
                 </span>
 
                 <div className="why-category-heading-content">
-
                   <h3>{category.title}</h3>
-
                   <p>{category.subtitle}</p>
-
                 </div>
-
               </div>
 
-
               {/* BENEFIT ITEMS */}
-
               <ul className="why-category-items">
-
                 {category.items.map((item) => (
-
                   <li
                     className="why-benefit-item"
                     key={item.title}
                   >
-
                     <span
                       className="why-benefit-symbol"
                       aria-hidden="true"
@@ -178,30 +168,18 @@ function WhyChoose() {
                     </span>
 
                     <div className="why-benefit-content">
-
                       <h4>{item.title}</h4>
-
                       <p>{item.description}</p>
-
                     </div>
-
                   </li>
-
                 ))}
-
               </ul>
-
             </article>
-
           ))}
-
         </div>
 
-
         {/* BOTTOM MESSAGE */}
-
         <div className="why-choose-bottom">
-
           <span aria-hidden="true">✦</span>
 
           <p>
@@ -210,11 +188,9 @@ function WhyChoose() {
           </p>
 
           <span aria-hidden="true">✦</span>
-
         </div>
 
       </div>
-
     </section>
   );
 }
