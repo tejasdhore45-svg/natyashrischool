@@ -100,20 +100,7 @@ function VisionMission() {
             </p>
           </div>
 
-          <div
-            className="vision-card-decoration"
-            aria-hidden="true"
-          >
-            <span className="vision-decoration-symbol">
-              नृत्यम्
-            </span>
-
-            <span className="vision-decoration-line"></span>
-
-            <span className="vision-decoration-caption">
-              The Art of Expression
-            </span>
-          </div>
+          
         </article>
 
         {/* MISSION */}
