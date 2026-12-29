@@ -4,6 +4,7 @@ import VisionMission from "./components/VisionMission";
 import Introduction from "./components/Introduction";
 import Guru from "./components/Guru";
 import GuruCredentials from "./components/GuruCredentials";
+import Teacher from "./components/Teacher";
 import Courses from "./components/Courses";
 import WhyChoose from "./components/WhyChoose";
 import Productions from "./components/Productions";
@@ -31,6 +32,7 @@ function App() {
         <Introduction />
         <Guru />
         <GuruCredentials />
+        <Teacher />
         <Courses />
         <WhyChoose />
         <Productions />
